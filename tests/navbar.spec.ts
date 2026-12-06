@@ -247,6 +247,50 @@ test.describe("shared navbar", () => {
     expect(top).toBeLessThanOrEqual(1);
   });
 
+  test("keeps wheel scrolling inside the expanded narrow menu on Home", async ({
+    page,
+  }, testInfo) => {
+    test.skip(
+      testInfo.project.name !== "desktop",
+      "Uses trackpad-style wheel input.",
+    );
+    await page.setViewportSize({ width: 657, height: 520 });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/ouc-haide/");
+    await expect(page.locator("html")).toHaveClass(/\blenis\b/);
+
+    await page.getByRole("button", { name: "Open navigation" }).click();
+    const navigation = page.getByRole("navigation", {
+      name: "Primary navigation",
+    });
+    const folder = navigation.getByRole("button", { name: "Wet Lab" });
+    await folder.click();
+    await expect(folder).toHaveAttribute("aria-expanded", "true");
+    const menuScroll = () => navigation.evaluate((menu) => menu.scrollTop);
+    const pageScroll = () => page.evaluate(() => window.scrollY);
+    const initialPageScroll = await pageScroll();
+    await page.mouse.move(300, 275);
+    await page.mouse.wheel(0, 300);
+    await expect.poll(menuScroll).toBeGreaterThan(0);
+    await page.mouse.wheel(0, 2000);
+    await expect
+      .poll(() =>
+        navigation.evaluate(
+          (menu) => menu.scrollHeight - menu.clientHeight - menu.scrollTop,
+        ),
+      )
+      .toBeLessThan(1);
+    await page.mouse.wheel(0, 300);
+    await page.mouse.wheel(0, -2000);
+    await expect.poll(menuScroll).toBe(0);
+    expect(await pageScroll()).toBe(initialPageScroll);
+
+    await page.getByRole("button", { name: "Close navigation" }).click();
+    await page.mouse.move(300, 275);
+    await page.mouse.wheel(0, 300);
+    await expect.poll(pageScroll).toBeGreaterThan(initialPageScroll);
+  });
+
   test("uses dedicated inline artwork for every navigation folder", async ({
     page,
   }) => {

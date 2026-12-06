@@ -372,6 +372,7 @@
     left: 0;
     max-height: 0;
     overflow: auto;
+    overscroll-behavior-y: contain;
     border: 1px solid transparent;
     border-radius: 1rem;
     background: var(--nav-panel);

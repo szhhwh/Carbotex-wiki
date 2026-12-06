@@ -157,6 +157,7 @@ export function Navbar() {
           id="primary-navigation"
           className={styles.navigation}
           aria-label="Primary navigation"
+          data-lenis-prevent={mobileOpen || undefined}
         >
           <ul className={styles.navList}>
             {Pages.map((item, pageIndex) => {
