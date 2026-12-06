@@ -70,7 +70,7 @@ interface ArticlePageProps {
   referencesAnchorId?: string;
   /** Canonical numbering order for pages with an explicit source list. */
   referenceOrder?: string[];
-  /** Keep the compact table of contents available while reading on mobile. */
+  /** Dock the compact table of contents below the navbar on mobile. */
   stickyMobileOutline?: boolean;
   /** Optional page-specific controls placed above the outline and article. */
   contentControls?: ReactNode;
@@ -239,13 +239,13 @@ export function ArticlePage({
   );
   const [activeId, setActiveId] = useState(items[0]?.id ?? "");
   const [outlineOpen, setOutlineOpen] = useState(false);
-  const [outlineHidden, setOutlineHidden] = useState(false);
   const [marker, setMarker] = useState({
     top: 0,
     left: 0,
     width: 0,
     height: 0,
   });
+  const [markerInstant, setMarkerInstant] = useState(false);
   // The top-level section that owns the active subsection, so the current
   // chapter stays visible as context while a child entry is highlighted.
   const activeParentId = useMemo(
@@ -258,8 +258,9 @@ export function ArticlePage({
     [items, activeId],
   );
   const listRef = useRef<HTMLOListElement>(null);
+  const outlineToggleRef = useRef<HTMLButtonElement>(null);
+  const wasOutlineOpen = useRef(false);
   const manualSelectionUntil = useRef(0);
-  const lastScrollTop = useRef(0);
 
   useLayoutEffect(() => {
     if (contentKey === undefined) return;
@@ -268,51 +269,23 @@ export function ArticlePage({
   }, [contentKey, items]);
 
   useEffect(() => {
-    if (!showOutline || !stickyMobileOutline) return;
+    if (!outlineOpen) return;
 
-    let frame = 0;
-    let scrollDirection = 0;
-    let directionalTravel = 0;
-    const mobileQuery = window.matchMedia("(max-width: 900px)");
-    const update = () => {
-      frame = 0;
-      const current = Math.max(window.scrollY, 0);
-      const delta = current - lastScrollTop.current;
-      const nextDirection = Math.sign(delta);
-      lastScrollTop.current = current;
-
-      if (nextDirection !== 0) {
-        if (nextDirection !== scrollDirection) directionalTravel = 0;
-        scrollDirection = nextDirection;
-        directionalTravel += Math.abs(delta);
-      }
-
-      if (!mobileQuery.matches || current < 240 || outlineOpen) {
-        setOutlineHidden(false);
-        directionalTravel = 0;
-      } else if (scrollDirection > 0 && directionalTravel > 40) {
-        setOutlineHidden(true);
-        directionalTravel = 0;
-      } else if (scrollDirection < 0 && directionalTravel > 24) {
-        setOutlineHidden(false);
-        directionalTravel = 0;
-      }
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOutlineOpen(false);
+      outlineToggleRef.current?.focus();
     };
 
-    lastScrollTop.current = window.scrollY;
-    window.addEventListener("scroll", schedule, { passive: true });
-    mobileQuery.addEventListener("change", schedule);
-    update();
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [outlineOpen]);
 
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      mobileQuery.removeEventListener("change", schedule);
-    };
-  }, [outlineOpen, showOutline, stickyMobileOutline]);
+  useEffect(() => {
+    if (!markerInstant) return;
+    const frame = requestAnimationFrame(() => setMarkerInstant(false));
+    return () => cancelAnimationFrame(frame);
+  }, [markerInstant]);
 
   useEffect(() => {
     if (!showOutline) return;
@@ -388,6 +361,10 @@ export function ArticlePage({
   useLayoutEffect(() => {
     if (!showOutline) return;
 
+    const justOpened = outlineOpen && !wasOutlineOpen.current;
+    wasOutlineOpen.current = outlineOpen;
+    if (justOpened) setMarkerInstant(true);
+
     const list = listRef.current;
     if (!list) return;
     const updateMarker = () => {
@@ -457,13 +434,9 @@ export function ArticlePage({
       >
         {showOutline ? (
           <aside className={pageStyles.sidebar}>
-            <div
-              className={pageStyles.outline}
-              data-open={outlineOpen ? "true" : "false"}
-              data-outline={outlineOpen ? "open" : "closed"}
-              data-hidden={outlineHidden && !outlineOpen ? "true" : undefined}
-            >
+            <div className={pageStyles.outline}>
               <button
+                ref={outlineToggleRef}
                 className={pageStyles.outlineToggle}
                 type="button"
                 aria-label="On this page"
@@ -486,11 +459,12 @@ export function ArticlePage({
               <nav
                 id="article-outline"
                 className={pageStyles.outlineNav}
-                data-open={outlineOpen}
+                data-open={outlineOpen ? "true" : undefined}
                 aria-label="On this page"
               >
                 <span
                   className={pageStyles.activeMarker}
+                  data-instant={markerInstant ? "true" : undefined}
                   style={{
                     transform: `translate(${marker.left}px, ${marker.top}px)`,
                     width: marker.width,

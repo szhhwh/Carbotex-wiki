@@ -862,7 +862,7 @@ test.describe("integrated human practices", () => {
     await expect(outline).toBeHidden();
   });
 
-  test("mobile outline yields to reading and returns on upward scroll", async ({
+  test("mobile outline stays available while reading", async ({
     page,
   }, testInfo) => {
     test.skip(testInfo.project.name !== "mobile");
@@ -870,10 +870,14 @@ test.describe("integrated human practices", () => {
 
     const toggle = page.getByRole("button", { name: "On this page" });
     const outline = toggle.locator("..");
+    const nav = page.locator("#article-outline");
 
-    await expect(outline).not.toHaveAttribute("data-hidden", "true");
+    await expect(outline).toBeVisible();
+    await expect(outline).not.toHaveAttribute("data-hidden");
     await page.evaluate(() => window.scrollTo(0, 900));
-    await expect(outline).toHaveAttribute("data-hidden", "true");
+    await expect(outline).toBeVisible();
+    await expect(outline).not.toHaveAttribute("data-hidden");
+    await expect(outline).toHaveCSS("opacity", "1");
 
     await toggle.evaluate((element) =>
       (element as HTMLElement).focus({ preventScroll: true }),
@@ -909,28 +913,27 @@ test.describe("integrated human practices", () => {
       focusedGeometry.viewportHeight,
     );
 
-    await page.evaluate(() => window.scrollTo(0, 1000));
-    await expect(outline).toHaveAttribute("data-hidden", "true");
-    await page.evaluate(() => {
-      if (document.activeElement instanceof HTMLElement) {
-        document.activeElement.blur();
-      }
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(nav).toBeVisible();
+    const panel = await nav.evaluate((element) => {
+      const box = element.getBoundingClientRect();
+      const style = getComputedStyle(element);
+      return {
+        height: box.height,
+        viewportHeight: window.innerHeight,
+        overflowY: style.overflowY,
+      };
     });
-    await expect(outline).toHaveAttribute("data-hidden", "true");
-
-    await page.evaluate(async () => {
-      for (let step = 0; step < 8; step += 1) {
-        window.scrollTo(0, window.scrollY - 5);
-        await new Promise<void>((resolve) => {
-          requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
-        });
-      }
-    });
-    expect(await page.evaluate(() => window.scrollY)).toBeLessThan(980);
-    await expect(outline).not.toHaveAttribute("data-hidden", "true");
+    expect(panel.height).toBeGreaterThan(0);
+    expect(panel.height).toBeLessThanOrEqual(panel.viewportHeight * 0.6 + 1);
+    expect(panel.overflowY).toBe("auto");
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
 
     await page.evaluate(() => window.scrollTo(0, 200));
-    await expect(outline).not.toHaveAttribute("data-hidden", "true");
+    await expect(outline).toBeVisible();
+    await expect(outline).not.toHaveAttribute("data-hidden");
   });
 });
 
