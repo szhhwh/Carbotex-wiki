@@ -20,6 +20,64 @@ const articleRoutes = [
   "/attributions",
 ] as const;
 
+test("the outline holds its selection across small scroll reversals", async ({
+  page,
+}) => {
+  await page.goto("/ouc-haide/description");
+  const currentEntry = page.locator(
+    "#article-outline [aria-current='location']",
+  );
+  await expect(currentEntry).toHaveAttribute("data-section", "overview");
+  await expect(page.locator("#root")).not.toHaveAttribute("inert", "");
+
+  const samples = await page
+    .locator("#description-wet")
+    .evaluate(async (section) => {
+      const first = document.getElementById("overview")!;
+      const activationLine =
+        Number.parseFloat(getComputedStyle(first).scrollMarginTop) + 96;
+      const entries: (string | undefined)[] = [];
+
+      // Cross the activation line repeatedly on both sides of a full switch.
+      for (const offset of [24, 4, -4, 4, -10, -14, -4, 4, -4, 10, 14]) {
+        window.scrollBy({
+          top: section.getBoundingClientRect().top - activationLine - offset,
+          behavior: "instant",
+        });
+        for (let frame = 0; frame < 3; frame += 1) {
+          await new Promise(requestAnimationFrame);
+        }
+        const current = document.querySelector<HTMLElement>(
+          "#article-outline [aria-current='location']",
+        );
+        entries.push(current?.dataset.section);
+      }
+      return entries;
+    });
+
+  expect(samples).toEqual([
+    "overview",
+    "overview",
+    "overview",
+    "overview",
+    "overview",
+    "description-wet",
+    "description-wet",
+    "description-wet",
+    "description-wet",
+    "description-wet",
+    "overview",
+  ]);
+
+  await page.evaluate(() => {
+    window.scrollTo({
+      top: document.documentElement.scrollHeight,
+      behavior: "instant",
+    });
+  });
+  await expect(currentEntry).toHaveAttribute("data-section", "references");
+});
+
 test("every article page uses the shared reading shell", async ({
   page,
 }, testInfo) => {

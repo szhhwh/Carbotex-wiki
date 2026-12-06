@@ -14,6 +14,7 @@ import styles from "./article-page.module.css";
 
 export type ArticleTheme = "hardware";
 const DEFAULT_ARTICLE_THEME: ArticleTheme = "hardware";
+const OUTLINE_HYSTERESIS_PX = 12;
 
 // Keep legacy content labels aligned with the title used by page routing.
 const DISPLAY_TITLE_ALIASES: Record<string, string> = {
@@ -320,26 +321,43 @@ export function ArticlePage({
       .map(({ id }) => document.getElementById(id))
       .filter((target): target is HTMLElement => Boolean(target));
     if (!elements.length) return;
+    const indexById = new Map(elements.map(({ id }, index) => [id, index]));
+    const lastIndex = elements.length - 1;
     let frame = 0;
     const update = () => {
       frame = 0;
       if (performance.now() < manualSelectionUntil.current) return;
-      const offset =
-        parseFloat(getComputedStyle(elements[0]).scrollMarginTop) || 120;
-      let current = elements[0];
-      for (const element of elements) {
-        if (element.getBoundingClientRect().top <= offset + 96)
-          current = element;
-        else break;
+      const activationLine =
+        (parseFloat(getComputedStyle(elements[0]).scrollMarginTop) || 120) + 96;
+      let enterIndex = 0;
+      let retainIndex = 0;
+      for (const [index, element] of elements.entries()) {
+        const top = element.getBoundingClientRect().top;
+        if (top > activationLine + OUTLINE_HYSTERESIS_PX) break;
+        retainIndex = index;
+        if (top <= activationLine - OUTLINE_HYSTERESIS_PX) enterIndex = index;
       }
-      if (
-        window.scrollY > 0 &&
-        window.scrollY + window.innerHeight >=
-          document.documentElement.scrollHeight - 2
-      ) {
-        current = elements[elements.length - 1];
+
+      const scrollTop = window.scrollY;
+      if (scrollTop > 0) {
+        const distanceFromBottom =
+          document.documentElement.scrollHeight -
+          window.innerHeight -
+          scrollTop;
+        if (distanceFromBottom <= 2) enterIndex = lastIndex;
+        if (distanceFromBottom <= 2 + OUTLINE_HYSTERESIS_PX)
+          retainIndex = lastIndex;
       }
-      setActiveId(current.id);
+
+      // Keep the current highlight until the relevant threshold is crossed.
+      setActiveId((previousId) => {
+        const previousIndex = indexById.get(previousId) ?? enterIndex;
+        const nextIndex = Math.min(
+          Math.max(previousIndex, enterIndex),
+          retainIndex,
+        );
+        return elements[nextIndex].id;
+      });
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
