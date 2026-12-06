@@ -102,13 +102,6 @@
   min-width: 0;
 }
 
-.intro {
-  margin: 0 0 1.5rem;
-  color: var(--references-ink);
-  font-size: 1em;
-  line-height: 1.65;
-}
-
 .panel .list {
   display: grid;
   gap: clamp(1.1rem, 2vw, 1.5rem);

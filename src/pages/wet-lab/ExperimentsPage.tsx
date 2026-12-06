@@ -1115,7 +1115,6 @@ export function ExperimentsPage() {
       }}
       sections={sections}
       references
-      referencesIntro="Sources cited in the experimental descriptions."
     />
   );
 }

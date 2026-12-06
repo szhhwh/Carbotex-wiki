@@ -331,10 +331,8 @@ export function Cite({ k }: { k: string | string[] }) {
  * that page, numbered by order of first citation, and renders nothing until
  * the page cites at least one source. The list is collapsed by default;
  * following an in-text citation opens it and focuses the matching entry.
- * The heading is fixed to "References" on every page; only the optional
- * introduction above the list is page-specific.
  */
-export function References({ intro }: { intro?: ReactNode }) {
+export function References() {
   const context = useContext(PageReferencesContext);
   const [localOpen, setLocalOpen] = useState(false);
   const keys = context?.keys ?? [];
@@ -365,7 +363,6 @@ export function References({ intro }: { intro?: ReactNode }) {
       }
     >
       <div className={styles.contentInner}>
-        {intro ? <p className={styles.intro}>{intro}</p> : null}
         <ol className={clsx("references-list", styles.list)}>
           {keys.map((key, index) => {
             const entry = referenceByKey[key];

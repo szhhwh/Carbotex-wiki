@@ -16,13 +16,6 @@ export function ResultsPage() {
       }}
       sections={sections}
       references
-      referencesIntro={
-        <>
-          Reference entries cited on this page are stored in the accompanying{" "}
-          <code>references.bib</code>; the website generates the reference list
-          automatically from the citation keys.
-        </>
-      }
       stickyMobileOutline
     />
   );

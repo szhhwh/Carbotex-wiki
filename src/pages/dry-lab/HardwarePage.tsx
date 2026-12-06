@@ -1024,7 +1024,6 @@ export function HardwarePage() {
       }}
       sections={sections}
       references
-      referencesIntro="The following references informed the design, simulation, and implementation of our hardware platform. Citations are used throughout the text to link specific design decisions to their scientific basis."
       referenceOrder={referenceKeys}
       stickyMobileOutline
       theme="hardware"

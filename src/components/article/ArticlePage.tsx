@@ -67,8 +67,6 @@ interface ArticlePageProps {
   references?: boolean;
   /** Optional additional hash target at the start of the references section. */
   referencesAnchorId?: string;
-  /** Optional introduction shown above the shared reference list. */
-  referencesIntro?: ReactNode;
   /** Canonical numbering order for pages with an explicit source list. */
   referenceOrder?: string[];
   /** Keep the compact table of contents available while reading on mobile. */
@@ -209,7 +207,6 @@ export function ArticlePage({
   fullWidth = false,
   references = false,
   referencesAnchorId,
-  referencesIntro,
   referenceOrder,
   stickyMobileOutline = true,
   contentControls,
@@ -590,7 +587,7 @@ export function ArticlePage({
                   aria-hidden="true"
                 />
               ) : null}
-              <References intro={referencesIntro} />
+              <References />
             </section>
           )}
         </article>
