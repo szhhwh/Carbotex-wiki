@@ -332,6 +332,24 @@ export const teamMembers: TeamMember[] = [
     ],
   },
   {
+    id: "hao-wang",
+    name: "Hao Wang",
+    major: "Computer Science and Technology · 2024 Cohort",
+    roles: ["wiki"],
+    image: "https://static.igem.wiki/teams/6147/wiki/team/wh.avif",
+    facts: [
+      {
+        question: "What's your most-used phrase during iGEM?",
+        answer: "Is there anything else we need to change on the Wiki?",
+      },
+      {
+        question: "What's your most unforgettable iGEM moment?",
+        answer:
+          "Uploading the final version of the Wiki with one minute left before the deadline.",
+      },
+    ],
+  },
+  {
     id: "xiaotong-guo",
     name: "Xiaotong Guo",
     major: "Biotechnology · 2025 cohort",

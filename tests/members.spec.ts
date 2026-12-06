@@ -57,7 +57,7 @@ test.describe("team members page", () => {
       /OUC-Haide team/,
     );
     await expect(page.locator("figure")).toHaveCount(0);
-    await expect(page.locator("article")).toHaveCount(18);
+    await expect(page.locator("article")).toHaveCount(19);
     await expect(page.locator("article").first()).toContainText("Guanglei Liu");
     await expect(page.locator("article").first()).toContainText("Primary PI");
     await expect(page.locator("article").nth(1)).toContainText("Yajun Liu");
@@ -72,14 +72,27 @@ test.describe("team members page", () => {
     await expect(page.locator("article").nth(5)).toContainText("Instructor");
     await expect(page.locator("article").nth(13)).toContainText("Suiyuan Wang");
     await expect(page.locator("article").nth(13)).toContainText("Dry Lab");
+    const wikiCard = page.locator("article").filter({ hasText: "Hao Wang" });
+    await expect(wikiCard.locator('[data-role="wiki"]')).toHaveText("Wiki");
+    await expect(wikiCard.locator("img")).toHaveAttribute(
+      "src",
+      /\/team\/wh\.avif$/,
+    );
+    await expect(wikiCard.locator("dd")).toHaveText([
+      "Is there anything else we need to change on the Wiki?",
+      "Uploading the final version of the Wiki with one minute left before the deadline.",
+    ]);
     await expect(page.locator("article").last()).toContainText("Advisors");
     await expect(page.locator("article").last()).toContainText(
       "Special Thanks To",
     );
 
     if (testInfo.project.name === "desktop") {
-      await expect(page.locator("[data-member-dot]")).toHaveCount(18);
+      await expect(page.locator("[data-member-dot]")).toHaveCount(19);
       await expect(page.locator("[data-member-dot]").first()).toBeVisible();
+      await expect(
+        page.locator("#member-hao-wang button"),
+      ).toHaveAccessibleName("Open Hao Wang's profile (Wiki)");
       await expect(page.locator("article").first()).toBeHidden();
 
       await page.evaluate(() => {
@@ -160,7 +173,7 @@ test.describe("team members page", () => {
       expect(layout.imageWidth).toBeGreaterThan(0);
       expect(layout.imageHeight).toBeGreaterThan(0);
       expect(layout.imageRatio).toBeCloseTo(1792 / 1008, 2);
-      await expect(page.locator("article")).toHaveCount(18);
+      await expect(page.locator("article")).toHaveCount(19);
     }
   });
 
@@ -185,7 +198,7 @@ test.describe("team members page", () => {
       );
 
       if (viewport.width >= 1200) {
-        await expect(page.locator("[data-member-dot]")).toHaveCount(18);
+        await expect(page.locator("[data-member-dot]")).toHaveCount(19);
         await expect(page.locator("#team-network")).toBeVisible();
         await expect(page.locator("#roster-heading")).toBeHidden();
       } else {
@@ -216,6 +229,6 @@ test.describe("team members reduced motion", () => {
 
     await expect(page.locator("[data-member-dot]").first()).toBeHidden();
     await expect(page.locator("article").first()).toBeVisible();
-    await expect(page.locator("article")).toHaveCount(18);
+    await expect(page.locator("article")).toHaveCount(19);
   });
 });

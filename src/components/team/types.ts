@@ -5,6 +5,7 @@ export type MemberRole =
   | "leader"
   | "wetlab"
   | "drylab"
+  | "wiki"
   | "design"
   | "education"
   | "model"

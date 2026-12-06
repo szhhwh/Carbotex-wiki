@@ -5,6 +5,7 @@ import {
   GraduationCap,
   HeartHandshake,
   Palette,
+  PanelsTopLeft,
   Sigma,
   University,
   Users,
@@ -45,6 +46,11 @@ export const roleMeta: Record<
   drylab: {
     label: "Dry Lab",
     icon: Cpu,
+    color: "var(--hardware-royal)",
+  },
+  wiki: {
+    label: "Wiki",
+    icon: PanelsTopLeft,
     color: "var(--hardware-royal)",
   },
   design: {
