@@ -1,0 +1,68 @@
+.panel {
+  --panel-ink: var(--hardware-ink, #003f34);
+  --panel-green: var(--hardware-green, #007c60);
+  --panel-yellow: var(--hardware-yellow, #ffc647);
+  --panel-pale-yellow: var(--hardware-pale-yellow, #ffe7b6);
+  --panel-white: var(--hardware-white, #fff);
+  --panel-body: var(--hardware-body, "Trebuchet MS", "Fira Sans", sans-serif);
+  --panel-display: var(--hardware-display, Impact, "Arial Narrow", sans-serif);
+  --panel-title-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  --panel-title-line-height: 1;
+  --panel-title-margin: 0 0 1rem;
+  margin-block: 1.5rem 2rem;
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+  border: 1px solid color-mix(in srgb, var(--panel-green) 28%, transparent);
+  border-radius: clamp(1.5rem, 3vw, 2.15rem);
+  background: var(--panel-background, var(--panel-pale-yellow));
+  color: var(--panel-ink);
+  font-family: var(--panel-body);
+}
+.panel .panelTitle {
+  margin: var(--panel-title-margin);
+  color: var(--panel-green);
+  font-family: var(--panel-display);
+  font-size: var(--panel-title-size);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: var(--panel-title-line-height);
+}
+.panel .card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 1.1rem 1.2rem 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--panel-green) 18%, transparent);
+  border-radius: 1.15rem;
+  background: var(--panel-white);
+}
+.panel .description {
+  color: var(--panel-ink);
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+.panel .bodyName {
+  color: var(--panel-ink);
+  font-family: var(--panel-body);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.panel .displayLabel {
+  font-family: var(--panel-display);
+  font-size: 1.8rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.9;
+}
+@media (max-width: 30rem) {
+  .panel .card {
+    padding: 1rem 1.05rem 1.1rem;
+  }
+}
+@media (forced-colors: active) {
+  .panel,
+  .card {
+    border: 1px solid CanvasText;
+  }
+}

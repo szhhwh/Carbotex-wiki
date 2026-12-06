@@ -1,0 +1,48 @@
+.panel {
+  composes: panel from "./wet-lab-panel-base.module.css";
+}
+.title {
+  composes: panelTitle from "./wet-lab-panel-base.module.css";
+}
+.grid {
+  display: grid;
+  gap: 0.75rem;
+}
+.threeColumns {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.twoColumns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.card {
+  composes: card from "./wet-lab-panel-base.module.css";
+}
+.card[data-tone="accent"] {
+  border-color: var(--panel-green);
+  background: var(--panel-green);
+}
+.name {
+  composes: displayLabel from "./wet-lab-panel-base.module.css";
+}
+.card .name {
+  margin: 0;
+  color: var(--panel-green);
+}
+.card[data-tone="accent"] .name {
+  color: var(--panel-yellow);
+}
+.description {
+  composes: description from "./wet-lab-panel-base.module.css";
+}
+.card .description {
+  margin: 0.7rem 0 0;
+}
+.card[data-tone="accent"] .description {
+  color: color-mix(in srgb, var(--panel-white) 88%, transparent);
+}
+@media (max-width: 46rem) {
+  .threeColumns,
+  .twoColumns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

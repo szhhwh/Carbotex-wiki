@@ -1,0 +1,105 @@
+.panel {
+  composes: panel from "./wet-lab-panel-base.module.css";
+  --panel-mint: var(--hardware-mint, #9cd7ca);
+  --panel-background:
+    radial-gradient(
+      circle at 98% 2%,
+      color-mix(in srgb, var(--panel-yellow) 42%, transparent) 0 4.5rem,
+      transparent 4.6rem
+    ),
+    var(--panel-pale-yellow);
+  --panel-title-size: clamp(2.1rem, 3.6vw, 3rem);
+  --panel-title-line-height: 0.95;
+  --panel-title-margin: 0 0 1.25rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.panel::after {
+  position: absolute;
+  z-index: -1;
+  right: -4.5rem;
+  bottom: -6rem;
+  width: 15rem;
+  height: 15rem;
+  border: 2.1rem solid color-mix(in srgb, var(--panel-mint) 36%, transparent);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+.title {
+  composes: panelTitle from "./wet-lab-panel-base.module.css";
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  composes: card from "./wet-lab-panel-base.module.css";
+}
+.grid > .card[data-kind="endogenous"] {
+  border-color: var(--panel-green);
+  background: var(--panel-green);
+}
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: start;
+}
+.code {
+  composes: displayLabel from "./wet-lab-panel-base.module.css";
+  color: var(--panel-green);
+}
+.grid > .card[data-kind="endogenous"] .code {
+  color: var(--panel-yellow);
+}
+.kind {
+  padding: 0.27rem 0.48rem 0.24rem;
+  border: 1px solid color-mix(in srgb, var(--panel-green) 26%, transparent);
+  border-radius: 999px;
+  color: var(--panel-green);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.grid > .card[data-kind="endogenous"] .kind {
+  border-color: var(--panel-yellow);
+  background: var(--panel-yellow);
+  color: var(--panel-ink);
+}
+.name {
+  composes: bodyName from "./wet-lab-panel-base.module.css";
+}
+.card .name {
+  margin: 0.62rem 0 0;
+  text-wrap: balance;
+}
+.grid > .card[data-kind="endogenous"] .name {
+  color: var(--panel-white);
+}
+.description {
+  composes: description from "./wet-lab-panel-base.module.css";
+}
+.card .description {
+  margin: 0.42rem 0 0;
+}
+.grid > .card[data-kind="endogenous"] .description {
+  color: color-mix(in srgb, var(--panel-white) 88%, transparent);
+}
+@media (max-width: 42rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (forced-colors: active) {
+  .kind {
+    border: 1px solid CanvasText;
+  }
+}

@@ -5,6 +5,9 @@ import tableStyles from "../../components/article/article-table.module.css";
 import { Cite } from "../../components/article/References";
 import { Caption } from "../../components/media/Caption";
 import { Figure, type FigureProps } from "../../components/media/Figure";
+import { MarkerRecyclingPanel } from "../../components/wet-lab/MarkerRecyclingPanel";
+import { PycCandidatePanel } from "../../components/wet-lab/PycCandidatePanel";
+import { RolesPanel, type RoleItem } from "../../components/wet-lab/RolesPanel";
 import styles from "./design.module.css";
 
 function DiagramFigure(props: FigureProps) {
@@ -23,6 +26,51 @@ function DiagramFigure(props: FigureProps) {
     </div>
   );
 }
+
+const regulatorRoles: RoleItem[] = [
+  {
+    name: "AraR",
+    description:
+      "The project's candidate transcriptional regulator associated with pentose metabolism.",
+  },
+  {
+    name: "XlnR",
+    description:
+      "A candidate supported by same-species pentose-regulation research.",
+  },
+  {
+    name: "A08",
+    description:
+      "The common chassis for comparing deletion, single-overexpression, and combined-overexpression strategies.",
+    tone: "accent",
+  },
+];
+
+const knockoutRoles: RoleItem[] = [
+  {
+    name: "Target-specific homology arms",
+    description: (
+      <>
+        Match the genomic regions flanking <em>xlnR</em> or <em>araR</em> and
+        define the intended replacement interval.
+      </>
+    ),
+  },
+  {
+    name: "HPT selection cassette",
+    description: "Enables hygromycin B selection of candidate transformants.",
+  },
+  {
+    name: "Directly oriented lox71 and lox66 sites",
+    description:
+      "Flank the HPT-containing interval for subsequent Cre-mediated marker recycling.",
+  },
+  {
+    name: "Ampicillin-resistance marker and ColE1 origin",
+    description:
+      "Support bacterial selection and plasmid propagation during construct assembly.",
+  },
+];
 
 // Content supplied in processed/wetlab_design/wet_design.md.
 export const sections: ArticleSection[] = [
@@ -312,36 +360,11 @@ export const sections: ArticleSection[] = [
               recombinase. Marker excision removes the HPT-containing interval
               without restoring the deleted target-gene region.
             </p>
-            <h4 className={styles.sectionLabel}>Knockout construct roles</h4>
-            <dl className={styles.assemblyRows}>
-              <div>
-                <dt>Target-specific homology arms</dt>
-                <dd>
-                  Match the genomic regions flanking <em>xlnR</em> or{" "}
-                  <em>araR</em> and define the intended replacement interval.
-                </dd>
-              </div>
-              <div>
-                <dt>HPT selection cassette</dt>
-                <dd>
-                  Enables hygromycin B selection of candidate transformants.
-                </dd>
-              </div>
-              <div>
-                <dt>Directly oriented lox71 and lox66 sites</dt>
-                <dd>
-                  Flank the HPT-containing interval for subsequent Cre-mediated
-                  marker recycling.
-                </dd>
-              </div>
-              <div>
-                <dt>Ampicillin-resistance marker and ColE1 origin</dt>
-                <dd>
-                  Support bacterial selection and plasmid propagation during
-                  construct assembly.
-                </dd>
-              </div>
-            </dl>
+            <RolesPanel
+              title="Knockout construct roles"
+              roles={knockoutRoles}
+              columns="two"
+            />
             <DiagramFigure
               id="design-figure-3"
               src="https://static.igem.wiki/teams/6147/wiki/wet-design/fl4a-hpt-loxp2.svg"
@@ -637,36 +660,7 @@ export const sections: ArticleSection[] = [
               caption="Cre-mediated marker recycling"
               fallback={<p>Image unavailable.</p>}
             />
-            <p>The system supports two applications:</p>
-            <div
-              className={styles.recyclingMatrix}
-              role="group"
-              aria-label="Marker recycling outcomes for expression and knockout constructs"
-            >
-              <div className={styles.recyclingColumn}>
-                <p className={styles.recyclingColumnLabel}>
-                  Expression constructs
-                </p>
-                <p>
-                  Excision removes the nourseothricin-resistance (NAT) interval
-                  while retaining the translation elongation factor (TEF)
-                  promoter and target gene located outside it. The expression
-                  region is therefore preserved for subsequent strain
-                  engineering.
-                </p>
-              </div>
-              <div className={styles.recyclingColumn}>
-                <p className={styles.recyclingColumnLabel}>
-                  Knockout constructs
-                </p>
-                <p>
-                  Excision removes the hygromycin B phosphotransferase (HPT)
-                  interval while retaining the target-gene deletion or
-                  disruption established by homologous recombination. Removing
-                  the marker does not restore the original target gene.
-                </p>
-              </div>
-            </div>
+            <MarkerRecyclingPanel />
             <DiagramFigure
               id="design-figure-6"
               src="https://static.igem.wiki/teams/6147/wiki/wet-design/cre2.avif"
@@ -826,30 +820,10 @@ export const sections: ArticleSection[] = [
               Direct XlnR binding to these A08 promoters has not been
               experimentally measured.
             </p>
-            <h4 className={styles.sectionLabel}>Regulator and chassis roles</h4>
-            <dl className={styles.roleTable}>
-              <div>
-                <dt>AraR</dt>
-                <dd>
-                  The project's candidate transcriptional regulator associated
-                  with pentose metabolism.
-                </dd>
-              </div>
-              <div>
-                <dt>XlnR</dt>
-                <dd>
-                  A candidate supported by same-species pentose-regulation
-                  research.
-                </dd>
-              </div>
-              <div>
-                <dt>A08</dt>
-                <dd>
-                  The common chassis for comparing deletion,
-                  single-overexpression, and combined-overexpression strategies.
-                </dd>
-              </div>
-            </dl>
+            <RolesPanel
+              title="Regulator and chassis roles"
+              roles={regulatorRoles}
+            />
           </>
         ),
       },
@@ -950,42 +924,7 @@ export const sections: ArticleSection[] = [
               includes the native PYC-encoding gene from A08 and three
               heterologous PYC-encoding candidates.
             </p>
-            <div className={styles.candidatePanel}>
-              <p className={styles.candidatePanelLabel}>PYC candidate panel</p>
-              <dl className={styles.candidateRows}>
-                <div>
-                  <dt>Native A08</dt>
-                  <dd>A reference for endogenous overexpression.</dd>
-                </div>
-                <div>
-                  <dt>
-                    <em>Aureobasidium thailandense</em> ZW03-4
-                  </dt>
-                  <dd>
-                    A closely related donor with a laboratory-observed
-                    organic-acid phenotype.
-                  </dd>
-                </div>
-                <div>
-                  <dt>
-                    <em>Yarrowia lipolytica</em>
-                  </dt>
-                  <dd>
-                    A yeast donor with an established foundation in high-level
-                    organic acid production.
-                  </dd>
-                </div>
-                <div>
-                  <dt>
-                    <em>Saccharomyces cerevisiae</em>
-                  </dt>
-                  <dd>
-                    A model-yeast candidate with demonstrated applications in
-                    malate production.
-                  </dd>
-                </div>
-              </dl>
-            </div>
+            <PycCandidatePanel />
             <p>
               The native <em>pyc</em> candidate from{" "}
               <em>Aureobasidium melanogenum</em> A08 provides the host’s own

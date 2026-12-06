@@ -52,6 +52,10 @@ ul.applicationGrid.applicationGrid > li > strong {
   color: var(--hardware-royal, #2f52a1);
   font-weight: 700;
 }
+ul.applicationGrid.applicationGrid > li > strong {
+  display: block;
+  margin-bottom: 0.45rem;
+}
 :global(#article-body) :is(h3, h4).componentHeading {
   display: flex;
   width: fit-content;

@@ -1,0 +1,47 @@
+.panel {
+  composes: panel from "./wet-lab-panel-base.module.css";
+}
+.panel .lead {
+  margin: 0 0 1rem;
+  color: var(--panel-green);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.card {
+  composes: card from "./wet-lab-panel-base.module.css";
+}
+.marker {
+  width: fit-content;
+  padding: 0.28rem 0.5rem 0.25rem;
+  border-radius: 999px;
+  background: var(--panel-yellow);
+  color: var(--panel-ink);
+  font-family: var(--panel-display);
+  font-size: 0.84rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.name {
+  composes: bodyName from "./wet-lab-panel-base.module.css";
+}
+.card .name {
+  margin: 0.65rem 0 0;
+}
+.description {
+  composes: description from "./wet-lab-panel-base.module.css";
+}
+.card .description {
+  margin: 0.42rem 0 0;
+}
+@media (max-width: 42rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
