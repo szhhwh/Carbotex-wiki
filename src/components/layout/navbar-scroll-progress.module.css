@@ -3,10 +3,12 @@
   bottom: -6px;
   right: 0;
   z-index: 0;
-  left: var(--nav-progress-fill-start, 0px);
+  left: 0;
   height: 6px;
   background: var(--nav-progress);
   pointer-events: none;
+  transform-origin: right;
+  will-change: transform;
 }
 
 .marker {
@@ -17,7 +19,7 @@
   display: block;
   width: 5rem;
   pointer-events: none;
-  transform: translate3d(var(--nav-progress-distance, 0px), -50%, 0);
+  transform: translate3d(0, -50%, 0);
   will-change: transform;
 }
 

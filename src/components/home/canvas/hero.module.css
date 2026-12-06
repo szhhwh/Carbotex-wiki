@@ -21,7 +21,6 @@
   left: 0;
   top: 0;
   visibility: hidden;
-  translate: calc(var(--dx, 0) * var(--u)) calc(var(--dy, 0) * var(--u));
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 0 0 calc(0.6 * var(--u)) rgb(255 255 255 / 0.35);

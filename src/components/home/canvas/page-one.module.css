@@ -8,6 +8,7 @@
 .smoke {
   overflow: visible;
   opacity: 0.95;
+  transform: translateZ(0);
 }
 .puff,
 .puffSlow,

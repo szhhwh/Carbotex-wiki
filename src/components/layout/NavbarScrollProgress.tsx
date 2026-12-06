@@ -2,17 +2,6 @@ import { useEffect, useRef } from "react";
 import { NavbarArtwork } from "./NavbarArtwork";
 import styles from "./navbar-scroll-progress.module.css";
 
-const getScrollProgress = () => {
-  const scrollableHeight = Math.max(
-    document.documentElement.scrollHeight - window.innerHeight,
-    0,
-  );
-
-  if (scrollableHeight === 0) return 0;
-
-  return Math.min(Math.max(window.scrollY / scrollableHeight, 0), 1);
-};
-
 export function NavbarScrollProgress() {
   const fillRef = useRef<HTMLSpanElement>(null);
   const markerRef = useRef<HTMLSpanElement>(null);
@@ -20,44 +9,68 @@ export function NavbarScrollProgress() {
   useEffect(() => {
     const fill = fillRef.current;
     const marker = markerRef.current;
-    if (!fill || !marker) return;
+    const track = marker?.closest("header");
+    if (!fill || !marker || !track) return;
 
     let frame = 0;
+    let needsMeasure = true;
+    let trackWidth = 0;
+    let travelDistance = 0;
+    let initialCenter = 0;
+    let scrollableHeight = 0;
+    let lastProgress = NaN;
 
     const updatePosition = () => {
       frame = 0;
 
-      const track = marker.closest("header");
-      const trackWidth = track?.clientWidth ?? window.innerWidth;
-      const travelDistance = Math.max(
-        trackWidth - marker.offsetLeft - marker.offsetWidth,
-        0,
-      );
-      const travel = getScrollProgress() * travelDistance;
-      const markerCenter = marker.offsetLeft + marker.offsetWidth / 2 + travel;
+      if (needsMeasure) {
+        needsMeasure = false;
+        lastProgress = NaN;
+        trackWidth = track.clientWidth;
+        const { offsetLeft, offsetWidth } = marker;
+        travelDistance = Math.max(trackWidth - offsetLeft - offsetWidth, 0);
+        initialCenter = offsetLeft + offsetWidth / 2;
+        scrollableHeight = Math.max(
+          document.documentElement.scrollHeight - window.innerHeight,
+          0,
+        );
+      }
 
-      marker.style.setProperty("--nav-progress-distance", `${travel}px`);
-      fill.style.setProperty("--nav-progress-fill-start", `${markerCenter}px`);
+      const progress = scrollableHeight
+        ? Math.min(Math.max(window.scrollY / scrollableHeight, 0), 1)
+        : 0;
+      if (progress === lastProgress) return;
+      lastProgress = progress;
+
+      const travel = progress * travelDistance;
+      const remaining = Math.max(trackWidth - initialCenter - travel, 0);
+      marker.style.transform = `translate3d(${travel}px, -50%, 0)`;
+      fill.style.transform = `scaleX(${trackWidth ? remaining / trackWidth : 1})`;
     };
 
     const scheduleUpdate = () => {
       if (frame) return;
       frame = window.requestAnimationFrame(updatePosition);
     };
+    const scheduleMeasure = () => {
+      needsMeasure = true;
+      scheduleUpdate();
+    };
 
     updatePosition();
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("resize", scheduleMeasure);
 
-    const resizeObserver = new ResizeObserver(scheduleUpdate);
+    const resizeObserver = new ResizeObserver(scheduleMeasure);
     resizeObserver.observe(document.documentElement);
     resizeObserver.observe(document.body);
-    void document.fonts.ready.then(scheduleUpdate);
+    resizeObserver.observe(track);
+    resizeObserver.observe(marker);
 
     return () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("resize", scheduleMeasure);
       resizeObserver.disconnect();
     };
   }, []);

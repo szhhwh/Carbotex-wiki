@@ -22,16 +22,20 @@ function sampleSplash(after: number) {
   };
 }
 
-export function createSplash(drops: readonly HTMLElement[]) {
+export function createSplash(
+  drops: readonly HTMLElement[],
+  readScale: () => number,
+) {
   const mountedAt = gsap.ticker.time;
   const sprites = drops.map((element, index) => ({
     element,
     shot: sampleSplash(mountedAt + 1.6 + index * 0.12),
-    painted: false,
+    renderedScale: 0,
   }));
   let running = false;
 
   const tick = (time: number) => {
+    const scale = readScale();
     for (const sprite of sprites) {
       let { shot } = sprite;
       const { style } = sprite.element;
@@ -41,25 +45,28 @@ export function createSplash(drops: readonly HTMLElement[]) {
       }
       if (shot !== sprite.shot) {
         sprite.shot = shot;
-        sprite.painted = false;
+        sprite.renderedScale = 0;
         style.visibility = "";
       }
       if (time < shot.start) continue;
 
-      if (!sprite.painted) {
-        style.setProperty("--w", String(shot.size));
-        style.setProperty("--h", String(shot.size));
+      // Only the shot and canvas size affect the drop's layout.
+      if (sprite.renderedScale !== scale) {
+        const size = `${shot.size * scale}px`;
+        style.width = size;
+        style.height = size;
         style.visibility = "visible";
-        sprite.painted = true;
+        sprite.renderedScale = scale;
       }
       const elapsed = time - shot.start;
       const movement = drift(elapsed / shot.duration);
       const arrive = fadeIn(Math.min(elapsed / 0.45, 1));
       const leave = fadeOut(Math.max(0, (elapsed - shot.duration + 0.6) / 0.6));
-      style.setProperty("--dx", String(shot.x + shot.dx * movement));
-      style.setProperty("--dy", String(shot.y + shot.dy * movement));
+      const x = (shot.x + shot.dx * movement) * scale;
+      const y = (shot.y + shot.dy * movement) * scale;
+      const size = 0.2 + 0.8 * arrive - 0.6 * leave;
+      style.transform = `translate3d(${x}px, ${y}px, 0) scale(${size})`;
       style.opacity = String(arrive * (1 - leave));
-      style.scale = String(0.2 + 0.8 * arrive - 0.6 * leave);
     }
   };
 

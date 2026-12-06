@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import type { ArtKey } from "../geometry";
 import { Art, Frame } from "./art";
-import { useCanvasIdle, useCanvasProgress } from "./director";
+import { useCanvasIdle, useCanvasProgress, useDirector } from "./director";
 import { onOpeningReveal } from "../../routing/onOpeningReveal";
 import { createSplash } from "./splash";
 import s from "./hero.module.css";
@@ -28,6 +28,7 @@ const TITLE_DRIFT = 86;
 const DROPS = 22;
 
 export function Hero() {
+  const director = useDirector();
   const layerRefs = useRef<(HTMLDivElement | null)[]>([]);
   const title = useRef<HTMLDivElement>(null);
   const titleArt = useRef<HTMLImageElement>(null);
@@ -75,7 +76,7 @@ export function Hero() {
           `.${s.drop}`,
           splash.current,
         );
-        const playback = createSplash(drops);
+        const playback = createSplash(drops, () => director.frame.u);
         dropsPlayback.current = playback;
         playback.setActive(active.current);
 
@@ -123,7 +124,7 @@ export function Hero() {
       root,
     );
     return () => media.revert();
-  }, [root]);
+  }, [director, root]);
 
   return (
     <div ref={root} className={c.scene} data-idle-paused="">

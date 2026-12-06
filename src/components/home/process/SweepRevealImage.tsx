@@ -13,9 +13,9 @@ interface SweepRevealImageProps {
 }
 
 /**
- * A filled ribbon illustration revealed along its course: each mask path
- * (`data-sweep`) is an outline from `sweepPath`, rewritten as GSAP advances
- * the progress. Renders fully revealed (the reduced-motion state).
+ * Clips the artwork to the filled sweep outlines as GSAP advances. The hard
+ * edge needs only the outline geometry. Renders fully revealed by default
+ * for reduced motion.
  */
 export function SweepRevealImage({
   src,
@@ -25,7 +25,7 @@ export function SweepRevealImage({
   className,
   ...data
 }: SweepRevealImageProps) {
-  const maskId = `sweep-reveal-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const clipId = `sweep-reveal-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   return (
     <svg
       className={className}
@@ -36,29 +36,17 @@ export function SweepRevealImage({
       focusable="false"
       {...data}
     >
-      <mask
-        id={maskId}
-        maskUnits="userSpaceOnUse"
-        x={-width * 0.1}
-        y={-height * 0.1}
-        width={width * 1.2}
-        height={height * 1.2}
-      >
+      <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
         {sweeps.map((sweep, index) => (
-          <path
-            key={index}
-            data-sweep={index}
-            d={sweepPath(sweep, 1)}
-            fill="#fff"
-          />
+          <path key={index} data-sweep={index} d={sweepPath(sweep, 1)} />
         ))}
-      </mask>
+      </clipPath>
       <image
         href={src}
         width={width}
         height={height}
         preserveAspectRatio="none"
-        mask={`url(#${maskId})`}
+        clipPath={`url(#${clipId})`}
       />
     </svg>
   );

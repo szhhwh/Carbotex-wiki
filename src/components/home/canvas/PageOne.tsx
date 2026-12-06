@@ -76,38 +76,42 @@ function Band() {
 /** Translucent smoke drifting up from the burning field (code drawn). */
 function Smoke() {
   const id = useId().replace(/:/g, "");
+  // The blurred stroke can extend past the SVG box on both sides.
+  const root = useCanvasIdle(850, 1450);
   const d =
     "M585 1330 C540 1270 545 1205 610 1170 C680 1132 800 1150 850 1110 C900 1068 820 1032 720 1026 C600 1018 470 1022 330 1012 C210 1004 90 990 -30 996";
   return (
-    <Layer box={[-40, 940, 1000, 420]} className={s.smoke}>
-      <defs>
-        <filter id={`f${id}`} x="-20%" y="-40%" width="140%" height="180%">
-          <feGaussianBlur stdDeviation="16" />
-        </filter>
-        <linearGradient
-          id={`g${id}`}
-          x1="600"
-          y1="1330"
-          x2="0"
-          y2="1000"
-          gradientUnits="userSpaceOnUse"
+    <div ref={root} className={c.scene} data-idle-paused="">
+      <Layer box={[-40, 940, 1000, 420]} className={s.smoke}>
+        <defs>
+          <filter id={`f${id}`} x="-20%" y="-40%" width="140%" height="180%">
+            <feGaussianBlur stdDeviation="16" />
+          </filter>
+          <linearGradient
+            id={`g${id}`}
+            x1="600"
+            y1="1330"
+            x2="0"
+            y2="1000"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0" stopColor="#d9f5e8" stopOpacity="0.13" />
+            <stop offset="0.55" stopColor="#bfe9d6" stopOpacity="0.09" />
+            <stop offset="1" stopColor="#bfe9d6" stopOpacity="0.035" />
+          </linearGradient>
+        </defs>
+        <g
+          filter={`url(#f${id})`}
+          fill="none"
+          stroke={`url(#g${id})`}
+          strokeLinecap="round"
         >
-          <stop offset="0" stopColor="#d9f5e8" stopOpacity="0.13" />
-          <stop offset="0.55" stopColor="#bfe9d6" stopOpacity="0.09" />
-          <stop offset="1" stopColor="#bfe9d6" stopOpacity="0.035" />
-        </linearGradient>
-      </defs>
-      <g
-        filter={`url(#f${id})`}
-        fill="none"
-        stroke={`url(#g${id})`}
-        strokeLinecap="round"
-      >
-        <path d={d} strokeWidth={88} className={s.puffSlow} />
-        <path d={d} strokeWidth={54} className={s.puff} />
-        <path d={d} strokeWidth={26} className={s.puffFast} />
-      </g>
-    </Layer>
+          <path d={d} strokeWidth={88} className={s.puffSlow} />
+          <path d={d} strokeWidth={54} className={s.puff} />
+          <path d={d} strokeWidth={26} className={s.puffFast} />
+        </g>
+      </Layer>
+    </div>
   );
 }
 
@@ -233,15 +237,15 @@ export function PageOne({ children }: { children: ReactNode }) {
   const transport = ART["p1/transport"];
   return (
     <>
+      <Band />
+      <Layer box={[-20, 700, 1406, 1100]}>
+        <path d={SHAPES.p1Backdrop} fill="#0a473b" />
+      </Layer>
+      <Layer box={[-20, 700, 1406, 300]}>
+        <path d={SHAPES.tealTop} fill="#02b186" />
+      </Layer>
+      <Smoke />
       <div ref={root} className={c.scene} data-idle-paused="">
-        <Band />
-        <Layer box={[-20, 700, 1406, 1100]}>
-          <path d={SHAPES.p1Backdrop} fill="#0a473b" />
-        </Layer>
-        <Layer box={[-20, 700, 1406, 300]}>
-          <path d={SHAPES.tealTop} fill="#02b186" />
-        </Layer>
-        <Smoke />
         <Layer
           box={[burning[0], burning[1], burning[2], burning[3] + 700]}
           className={s.sceneLayer}
