@@ -4,7 +4,6 @@
 .tableCard {
   margin-block: 1.55rem 2.35rem;
   padding: clamp(0.8rem, 1.8vw, 1.25rem);
-  border: clamp(0.45rem, 1.25vw, 0.85rem) solid var(--hardware-mint);
   border-radius: clamp(1.3rem, 2.6vw, 2rem);
   background: var(--hardware-pale-yellow);
 }
@@ -141,7 +140,6 @@
   .tableCard {
     margin-block: 1.35rem 1.9rem;
     padding: 0.65rem;
-    border-width: 0.45rem;
     border-radius: 1.35rem;
   }
   .tableCaption {
@@ -211,7 +209,6 @@
   }
 }
 @media (forced-colors: active) {
-  .tableCard,
   .tableScroller,
   .figureScroller,
   .sequence {
