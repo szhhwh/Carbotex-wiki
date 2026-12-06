@@ -7,10 +7,14 @@ import type { ArtKey } from "../geometry";
  * into the wiki's `home/` folder, so its URL is the file name alone. Two
  * source folders shared the file name `thermocellum.svg`; the iGEM uploader
  * renames the folder prefix `home__<artboard>__<name>` to `home-<artboard>-<name>`,
- * listed here.
+ * listed here. The redrawn vector replacements for the traced straw row,
+ * straw ring shell, lamp and P4 thermocellum are uploaded under new names.
  */
 const UPLOAD_NAME_OVERRIDES: Record<string, string> = {
-  "p4/thermocellum": "home-p4-thermocellum.svg",
+  "p1/straw-row": "straw-fragments.svg",
+  "p2/straw-bundle": "straw-ring-shell.svg",
+  "p4/lamp": "desk-lamp.svg",
+  "p4/thermocellum": "green-bacterium.svg",
   "p7/thermocellum": "home-p7-thermocellum.svg",
 };
 
