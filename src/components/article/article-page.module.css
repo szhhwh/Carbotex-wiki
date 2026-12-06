@@ -563,7 +563,7 @@
 /* Media owners publish their surface explicitly. The article shell only
    frames a standalone image, leaving gallery, carousel and video chrome intact. */
 .prose figure[data-media-surface="figure"] > [data-media-kind="image"] {
-  --hardware-frame-width: clamp(0.65rem, 1.9vw, 1.75rem);
+  --hardware-frame-width: clamp(0.4rem, 1.1vw, 0.75rem);
   box-sizing: content-box;
   width: calc(100% - var(--hardware-frame-width) * 2);
   overflow: hidden;
