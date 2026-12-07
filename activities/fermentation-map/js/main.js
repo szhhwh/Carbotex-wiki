@@ -593,10 +593,11 @@ function renderCraftResults(craft, currentProvince) {
   if (results.length === 0) {
     content.innerHTML = `<div class="empty-state">${t("map.craft.none", { craft: craftLabel(craft) })}</div>`;
   } else {
+    const description = craftDescription(craft);
     let html = `
             <div class="craft-summary">
                 <span class="craft-badge" style="--craft-color: ${craftInfo.color}">${craftInfo.icon} ${craftLabel(craft)}</span>
-                <p class="craft-summary-copy">${craftDescription(craft)}</p>
+                ${description ? `<p class="craft-summary-copy">${description}</p>` : ""}
             </div>
             <div class="craft-list">
         `;

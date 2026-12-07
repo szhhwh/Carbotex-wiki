@@ -70,17 +70,17 @@ export const FOOD_TEXT = {
         "野菜を下処理する→塩漬け→塩抜き→甘い小麦味噌に漬ける→何度も撹拌する→味噌で発酵させる",
     },
   },
-  承德杏仁露: {
+  玉田老酒: {
     en: {
-      name: "Chengde Apricot Kernel Drink",
-      desc: "Apricot kernels are soaked, ground and broken down with enzymes, giving a smooth, nutritious drink.",
+      name: "Yutian Laojiu (sorghum liquor)",
+      desc: "A traditional liquor from Yutian, Hebei, made from sorghum through multi-strain fermentation, distillation and ageing, with a full, mellow aroma.",
       process:
-        "Soak apricot kernels → remove skins → grind → enzymatic hydrolysis → filter → blend → sterilise",
+        "Steam sorghum → add koji → mixed fermentation → distil → age → finished product",
     },
     ja: {
-      name: "承徳のアンズ仁ドリンク",
-      desc: "アンズの仁を浸し、すりつぶし、酵素で分解して造る飲み物です。なめらかな口当たりで栄養が豊富です。",
-      process: "アンズの仁を浸す→皮をむく→すりつぶす→酵素分解→ろ過→調合→殺菌",
+      name: "玉田老酒（高粱の蒸留酒）",
+      desc: "河北省玉田の伝統的な酒です。高粱を原料に、複数の菌による発酵、蒸留、熟成を経て造られ、豊かでまろやかな香りがあります。",
+      process: "高粱を蒸す→麹を加える→混合発酵→蒸留→熟成→完成",
     },
   },
   山西老陈醋: {
@@ -143,12 +143,12 @@ export const FOOD_TEXT = {
       name: "Mare's Milk Wine (airag)",
       desc: "Mare's milk is fermented naturally into a lightly sour drink with a wine-like aroma, traditional among Mongolian herders.",
       process:
-        "Collect mare's milk → inoculate → stir and ferment → distil → finished product",
+        "Collect mare's milk → inoculate → stir and ferment → finished product",
     },
     ja: {
       name: "馬乳酒（アイラグ）",
       desc: "馬乳を自然発酵させた飲み物です。ほのかな酸味と酒のような香りがあり、モンゴル族の伝統的な飲み物です。",
-      process: "馬乳を集める→種菌を加える→撹拌して発酵→蒸留→完成",
+      process: "馬乳を集める→種菌を加える→撹拌して発酵→完成",
     },
   },
   沈阳老龙口白酒: {
@@ -191,17 +191,18 @@ export const FOOD_TEXT = {
         "白菜を干す→洗う→甕に入れる→塩水を加える→石で重しをする→自然発酵",
     },
   },
-  吉林人参酒: {
+  延边辣白菜: {
     en: {
-      name: "Jilin Ginseng Wine",
-      desc: "Ginseng is steeped in sorghum liquor and left to infuse and ferment, producing a tonic wine typical of Jilin.",
+      name: "Yanbian Kimchi (spicy cabbage)",
+      desc: "Napa cabbage is salted, coated with a chilli, apple-pear and fish-sauce seasoning, then fermented at low temperature. The result is crisp, tangy and spicy — a traditional Korean-Chinese pickle from Yanbian.",
       process:
-        "Wash the ginseng → slice → place in the liquor → seal and steep → age",
+        "Salt the cabbage → rinse → coat with chilli seasoning → pack into a jar → low-temperature fermentation → mature → finished product",
     },
     ja: {
-      name: "吉林の人参酒",
-      desc: "人参と高粱酒を原料に、漬け込んで発酵させた薬酒です。滋養強壮に良いとされ、吉林の名産です。",
-      process: "人参を洗う→薄く切る→酒に入れる→密封して漬け込む→熟成",
+      name: "延辺キムチ（辛口白菜漬け）",
+      desc: "白菜を塩漬けにし、唐辛子・リンゴ梨・魚醤などの薬味を塗って低温で乳酸発酵させた、延辺の朝鮮族伝統のキムチです。酸味と辛みがあり、歯ごたえがよいです。",
+      process:
+        "白菜を塩漬け→洗う→唐辛子の薬味を塗る→甕に詰める→低温発酵→熟成→完成",
     },
   },
   哈尔滨红肠: {
@@ -243,17 +244,18 @@ export const FOOD_TEXT = {
       process: "もち米を浸す→蒸す→麹を混ぜる→甕に入れる→発酵→圧搾→熟成",
     },
   },
-  上海酱鸭: {
+  崇明老白酒: {
     en: {
-      name: "Shanghai Soy-braised Duck",
-      desc: "Duck is cured with soy sauce and spices, fermented and then braised, giving a rich soy aroma — a classic Shanghai dish.",
+      name: "Chongming Lao Rice Wine",
+      desc: "A traditional Chongming rice wine made from glutinous rice through saccharification with a rice starter and alcoholic fermentation, then pressed. It is clear, smooth and gently sweet.",
       process:
-        "Prepare the duck → cure in soy sauce → braise → air-dry → finished product",
+        "Soak glutinous rice → steam → mix with starter → saccharify → alcoholic fermentation → press → age → finished product",
     },
     ja: {
-      name: "上海の醤油鴨",
-      desc: "鴨肉を醤油と香辛料で漬け込み、発酵させてから煮込んだ料理です。醤油の香りが豊かで、上海の伝統的な名菜です。",
-      process: "鴨肉を下処理する→醤油に漬ける→煮込む→乾かす→完成",
+      name: "崇明老白酒（米の醸造酒）",
+      desc: "崇明の伝統的な米酒です。もち米を酒薬で糖化し、アルコール発酵させてから圧搾します。澄んだ色で、まろやかでほのかに甘い味わいです。",
+      process:
+        "もち米を浸す→蒸す→酒薬を混ぜる→糖化→アルコール発酵→圧搾→熟成→完成",
     },
   },
   镇江香醋: {
@@ -269,17 +271,17 @@ export const FOOD_TEXT = {
       process: "もち米を蒸す→アルコール発酵→酢酸発酵→熟成→完成",
     },
   },
-  南京盐水鸭: {
+  苏州酒酿饼: {
     en: {
-      name: "Nanjing Salted Duck",
-      desc: "Duck is salted and then braised in spiced brine, giving white skin and tender meat — a classic Nanjing dish.",
+      name: "Suzhou Jiuniang Cake",
+      desc: "A springtime Suzhou pastry made from wheat-flour dough fermented with fermented glutinous rice (jiuniang), then baked. It is soft, sweet and lightly aromatic.",
       process:
-        "Prepare the duck → salt-cure → braise in brine → cool → finished product",
+        "Mix flour → add jiuniang → knead → ferment → fill → bake → finished product",
     },
     ja: {
-      name: "南京の塩水鴨",
-      desc: "鴨肉を塩漬けにし、香味入りの塩水で煮た料理です。皮は白く身はやわらかく、南京の伝統的な名菜です。",
-      process: "鴨肉を下処理する→塩漬け→塩水で煮る→冷ます→完成",
+      name: "蘇州酒醸餅（酒醸の発酵パン）",
+      desc: "小麦粉の生地に酒醸（発酵もち米）を加えて発酵させ、焼き上げた蘇州の春の伝統菓子です。柔らかく甘く、ほのかに酒の香りがあります。",
+      process: "小麦粉を混ぜる→酒醸を加える→こねる→発酵→餡を包む→焼く→完成",
     },
   },
   苏州豆腐乳: {
@@ -322,17 +324,18 @@ export const FOOD_TEXT = {
       process: "豚脚を下処理する→塩漬け→形を整える→発酵→乾燥→完成",
     },
   },
-  杭州酱鸭: {
+  龙游发糕: {
     en: {
-      name: "Hangzhou Soy-cured Duck",
-      desc: "Duck is cured with soy sauce, fermented and air-dried, giving a strong soy aroma — a traditional Hangzhou dish.",
+      name: "Longyou Fa Gao (fermented rice cake)",
+      desc: "A traditional Longyou rice cake made from non-glutinous and glutinous rice milk fermented with a rice starter, then steamed. It is spongy, moist and mildly sweet.",
       process:
-        "Prepare the duck → cure in soy sauce → air-dry → steam → finished product",
+        "Soak rice → grind to milk → add starter → ferment → pour into steamer → steam → finished product",
     },
     ja: {
-      name: "杭州の醤油鴨",
-      desc: "鴨肉を醤油で漬け込み、発酵させてから干した料理です。醤油の香りが豊かで、杭州の伝統的な名菜です。",
-      process: "鴨肉を下処理する→醤油に漬ける→干す→蒸す→完成",
+      name: "龍游発糕（発酵米粉の蒸し糕）",
+      desc: "竜游の伝統的な蒸し糕です。うるち米ともち米を粉砕し、酒薬を加えて発酵させてから蒸します。細かい気泡があり、しっとりして優しい甘さがあります。",
+      process:
+        "米を浸す→粉砕してミルク状にする→酒薬を加える→発酵→蒸し器に入れる→蒸す→完成",
     },
   },
   徽州毛豆腐: {
@@ -466,16 +469,17 @@ export const FOOD_TEXT = {
       process: "麦芽を糖化→煮沸→ホップを加える→冷却→発酵→ろ過→瓶詰め",
     },
   },
-  河南烩面: {
+  安阳粉浆: {
     en: {
-      name: "Henan Braised Noodles",
-      desc: "Wheat dough is kneaded, rested, fermented and pulled by hand into springy noodles, a traditional Henan dish.",
-      process: "Mix the dough → rest → ferment → pull the noodles → boil",
+      name: "Anyang Fermented Mung Bean Slurry",
+      desc: "A sour fermented slurry made from ground mung beans left to ferment naturally. It is the signature fermented base of Anyang fenjiang rice, with a tangy, savoury flavour.",
+      process:
+        "Soak mung beans → grind → filter → natural fermentation → sour slurry → cook with rice or noodles",
     },
     ja: {
-      name: "河南の燴面",
-      desc: "小麦粉の生地をこね、寝かせ、発酵させて手でのばした麺です。コシがあり、河南の伝統的な麺料理です。",
-      process: "生地をこねる→寝かせる→発酵→手でのばす→ゆでる",
+      name: "安陽粉漿（緑豆の発酵酸漿）",
+      desc: "緑豆をすりつぶして自然発酵させた酸味のある漿です。安陽の粉漿飯の中心となる発酵原料で、さっぱりとした酸味とうま味があります。",
+      process: "緑豆を浸す→すりつぶす→ろ過する→自然発酵→酸漿→米や麺と煮る→完成",
     },
   },
   河南酱豆: {
@@ -491,18 +495,17 @@ export const FOOD_TEXT = {
       process: "大豆を煮る→麹をつくる→甕に入れる→塩水を加える→発酵→完成",
     },
   },
-  武汉热干面: {
+  武汉剁馍: {
     en: {
-      name: "Wuhan Hot Dry Noodles",
-      desc: "Wheat flour is mixed with alkaline water, rested, fermented and tossed into springy noodles, a famous Wuhan snack.",
+      name: "Wuhan Duomo (fermented flatbread)",
+      desc: "A traditional Wuhan breakfast bread made from wheat dough fermented with sweet fermented-rice old dough, cut into pieces and pan-baked. It is crisp outside and soft inside.",
       process:
-        "Mix flour with alkaline water → rest → ferment → toss the noodles → serve with sesame sauce",
+        "Mix flour → add sweet rice old dough → ferment → cut into pieces → pan-bake → finished product",
     },
     ja: {
-      name: "武漢の熱干面",
-      desc: "小麦粉にかん水を加えてこね、寝かせ、発酵させて作る麺です。コシがあり、武漢を代表する名物麺です。",
-      process:
-        "小麦粉にかん水を加えてこねる→寝かせる→発酵→麺をほぐす→ごまだれで和えて食べる",
+      name: "武漢剁饃（発酵平焼きパン）",
+      desc: "小麦粉の生地に甘酒の老麺を加えて発酵させ、切り分けて焼いた武漢の伝統的な朝食パンです。外は香ばしく、中は柔らかいです。",
+      process: "小麦粉を混ぜる→甘酒の老麺を加える→発酵→切り分ける→焼く→完成",
     },
   },
   湖北孝感米酒: {
@@ -556,17 +559,18 @@ export const FOOD_TEXT = {
       process: "豚肉を塩漬け→干す→燻製→発酵→完成",
     },
   },
-  广东双皮奶: {
+  顺德伦教糕: {
     en: {
-      name: "Guangdong Double-skin Milk Pudding",
-      desc: "Milk is heated, cooled and set, then steamed with egg white into a silky pudding, a traditional Guangdong dessert.",
+      name: "Shunde Lunjiao Rice Cake",
+      desc: "A traditional Shunde rice cake made from rice milk and sugar fermented with a rice-milk starter, then steamed. It is translucent, springy and gently sweet-sour.",
       process:
-        "Heat the milk → cool → form a skin → add egg white → steam → finished product",
+        "Soak rice → grind to milk → add sugar → add starter → ferment → steam → cool → finished product",
     },
     ja: {
-      name: "広東の双皮奶",
-      desc: "牛乳を温めて冷まし、膜を張らせてから卵白を加えて蒸したプリンです。なめらかな口当たりで、広東の伝統的なデザートです。",
-      process: "牛乳を温める→冷ます→膜を張らせる→卵白を加える→蒸す→完成",
+      name: "順徳倫教糕（米粉の発酵蒸し糕）",
+      desc: "順徳の伝統的な米の蒸し糕です。米粉と砂糖に糕種を加えて発酵させ、蒸し上げます。半透明で弾力があり、ほのかな甘酸っぱさがあります。",
+      process:
+        "米を浸す→粉砕してミルク状にする→砂糖を加える→糕種を加える→発酵→蒸す→冷ます→完成",
     },
   },
   广东腐乳: {
@@ -647,17 +651,18 @@ export const FOOD_TEXT = {
       process: "小魚を洗う→塩を加える→甕に詰める→密封→自然発酵→ろ過",
     },
   },
-  重庆火锅底料: {
+  渣海椒: {
     en: {
-      name: "Chongqing Hot Pot Base",
-      desc: "Chillies, Sichuan pepper and fermented broad bean paste are cooked into the base of a hot, numbing Chongqing hot pot.",
+      name: "Zha Haijiao (fermented chilli with rice flour)",
+      desc: "A traditional Sichuan-Chongqing fermented condiment made from chopped chillies mixed with cornmeal or rice flour, salted and sealed to ferment. It is tangy, spicy and savoury.",
       process:
-        "Prepare the chillies → ferment the broad bean paste → stir-fry → simmer → finished product",
+        "Wash chillies → chop → mix with cornmeal or rice flour → add salt → pack into a jar → seal and ferment → finished product",
     },
     ja: {
-      name: "重慶火鍋の素",
-      desc: "唐辛子、花椒、豆板醤を炒め合わせて作る火鍋の素です。辛く痺れる味わいは重慶火鍋の要です。",
-      process: "唐辛子を下処理する→豆板醤を発酵させる→炒める→煮込む→完成",
+      name: "渣海椒（唐辛子の米粉発酵漬け）",
+      desc: "唐辛子を刻み、トウモロコシ粉または米粉と塩を混ぜて甕に密閉し、発酵させた川渝地方の伝統的な調味料です。酸味と辛み、うま味があります。",
+      process:
+        "唐辛子を洗う→刻む→トウモロコシ粉または米粉と混ぜる→塩を加える→甕に詰める→密閉して発酵→完成",
     },
   },
   重庆泡菜: {
@@ -752,17 +757,18 @@ export const FOOD_TEXT = {
       process: "青菜を洗う→甕に入れる→塩水を加える→密封→自然発酵",
     },
   },
-  云南乳扇: {
+  德昂族酸茶: {
     en: {
-      name: "Yunnan Rushan (dried milk fan)",
-      desc: "Cow's milk is fermented with lactic acid, curdled and stretched into thin sheets, a traditional food of the Bai people of Yunnan.",
+      name: "De'ang Sour Tea",
+      desc: "A traditional De'ang tea from Yunnan: tea leaves are withered, rolled, packed into bamboo tubes and sealed to ferment, giving a sour, refreshing taste with a gentle sweetness.",
       process:
-        "Heat the milk → add acid → curdle → stretch → dry → finished product",
+        "Pick tea leaves → wither → roll → pack into bamboo tubes → seal → microbial fermentation → remove → brew",
     },
     ja: {
-      name: "雲南の乳扇",
-      desc: "牛乳を乳酸発酵させて凝固させ、引き伸ばして薄く干したものです。乳の香りが濃く、雲南のペー族の伝統的な食品です。",
-      process: "牛乳を温める→酸を加える→凝固させる→引き伸ばす→干す→完成",
+      name: "ドアン族の酸茶",
+      desc: "雲南のドアン族に伝わるお茶です。茶葉を萎凋・揉捻した後、竹筒に詰めて密閉し、微生物発酵させます。酸味があり、すっきりした甘みがあります。",
+      process:
+        "茶葉を摘む→萎凋→揉捻→竹筒に詰める→密閉→微生物発酵→取り出す→淹れる",
     },
   },
   云南普洱茶: {
@@ -790,17 +796,17 @@ export const FOOD_TEXT = {
       process: "パパイアを洗う→切り分ける→塩を加える→漬ける→発酵→完成",
     },
   },
-  西藏酥油茶: {
+  察雅苹果醋: {
     en: {
-      name: "Tibetan Butter Tea",
-      desc: "Butter and tea are churned together into a rich, warming drink that is traditional in Xizang.",
+      name: "Chaya Apple Vinegar",
+      desc: "A brewed vinegar from Chaya, Xizang, made from local apples through alcoholic fermentation and acetic acid fermentation. It has a bright fruit aroma and a clean sourness.",
       process:
-        "Boil the tea → add butter → add salt → churn → finished product",
+        "Wash apples → press juice → alcoholic fermentation → acetic acid fermentation → filter → age → finished product",
     },
     ja: {
-      name: "チベットのバター茶",
-      desc: "バターと茶葉を攪拌して作る飲み物です。香りが濃くまろやかで、チベット族の伝統的な飲み物です。",
-      process: "茶葉を煮出す→バターを加える→塩を加える→攪拌する→完成",
+      name: "チャヤ林檎酢（醸造酢）",
+      desc: "チベット・チャヤの地元産リンゴを原料に、アルコール発酵と酢酸発酵を経て醸造した酢です。果実の香りとすっきりした酸味があります。",
+      process: "リンゴを洗う→搾汁→アルコール発酵→酢酸発酵→ろ過→熟成→完成",
     },
   },
   西藏青稞酒: {
@@ -894,19 +900,6 @@ export const FOOD_TEXT = {
       process: "ハダカムギを蒸す→麹を混ぜる→甕に入れる→発酵→蒸留→完成",
     },
   },
-  宁夏枸杞酒: {
-    en: {
-      name: "Ningxia Goji Berry Wine",
-      desc: "Goji berries are steeped in baijiu and left to infuse and ferment, producing a tonic wine typical of Ningxia.",
-      process:
-        "Wash the goji berries → place in the liquor → seal and steep → age → finished product",
-    },
-    ja: {
-      name: "寧夏のクコ酒",
-      desc: "クコの実と白酒を原料に、漬け込んで発酵させた薬酒です。滋養に良いとされ、寧夏の名産です。",
-      process: "クコの実を洗う→酒に入れる→密封して漬け込む→熟成→完成",
-    },
-  },
   宁夏酸奶: {
     en: {
       name: "Ningxia Yoghurt",
@@ -918,6 +911,20 @@ export const FOOD_TEXT = {
       name: "寧夏のヨーグルト",
       desc: "牛乳を乳酸菌で発酵させた飲み物です。甘酸っぱく、寧夏の伝統的な飲み物です。",
       process: "牛乳を温める→冷ます→乳酸菌を接種→定温で発酵→冷蔵",
+    },
+  },
+  金积大缸醋: {
+    en: {
+      name: "Jinji Large-Vat Vinegar",
+      desc: "A traditional vinegar from Wuzhong, Ningxia, made from grain through koji preparation, solid-state fermentation in large vats and ageing. It has a deep, mellow sourness.",
+      process:
+        "Steam grain → prepare koji → place in vats → solid-state fermentation (saccharification, alcoholic fermentation, acetic fermentation) → leach vinegar → age → finished product",
+    },
+    ja: {
+      name: "金積大甕酢（呉忠の伝統酢）",
+      desc: "寧夏・呉忠の伝統的な酢です。穀物を原料に、麹づくり、大甕での固体発酵、熟成を経て造られ、深くまろやかな酸味があります。",
+      process:
+        "穀物を蒸す→麹をつくる→甕に入れる→固体発酵（糖化・アルコール発酵・酢酸発酵）→酢を搾る→熟成→完成",
     },
   },
   新疆酸奶: {

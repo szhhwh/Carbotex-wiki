@@ -1,4 +1,5 @@
 import { FOOD_TEXT } from "../data/food-translations.js";
+import { CRAFT_TYPES } from "../data/foods.js";
 import { getLocale, registerMessages, t } from "../../shared/js/i18n.js";
 
 // Short region labels for the map, keyed by the Chinese names used in the
@@ -112,26 +113,6 @@ const CRAFT_TEXT = {
       desc: "複数の微生物が協力して複雑な風味を生み出します。",
     },
   },
-  酶解发酵: {
-    en: {
-      label: "Enzymatic fermentation",
-      desc: "Enzymes break down the raw material, creating specific flavours and nutrients.",
-    },
-    ja: {
-      label: "酵素分解発酵",
-      desc: "酵素が原料を分解し、特有の風味と栄養を生み出します。",
-    },
-  },
-  碱水发酵: {
-    en: {
-      label: "Alkaline fermentation",
-      desc: "Alkaline water adjusts the acidity of the dough and aids fermentation, giving a distinctive texture.",
-    },
-    ja: {
-      label: "かん水発酵",
-      desc: "かん水で生地の酸性度を調整して発酵を促し、独特の食感を生み出します。",
-    },
-  },
 };
 
 export const MAP_MESSAGES = {
@@ -216,8 +197,8 @@ export const MAP_MESSAGES = {
     "map.lab.oxygenHint": "Sealed conditions favour fermentation",
     "map.lab.phHint": "Best between pH 4 and 6",
     "map.lab.noSugar": "No sugar",
-    "map.lab.anaerobic": "Sealed",
-    "map.lab.aerobic": "Open",
+    "map.lab.anaerobic": "Sealed, no oxygen",
+    "map.lab.aerobic": "Open, with oxygen",
     "map.lab.zoneCold": "Too cold",
     "map.lab.zoneOptimal": "Optimal",
     "map.lab.zoneHot": "Too hot",
@@ -244,7 +225,8 @@ export const MAP_MESSAGES = {
     "map.lab.watchBubbles": "Bubbles show that fermentation is active.",
     "map.lab.watchControl": "The gap between A and B shows what sugar changed.",
     "map.lab.logTitle": "Experiment log",
-    "map.lab.logNote": "The latest eight runs are stored in this browser.",
+    "map.lab.logNote":
+      "Runs are saved in this browser; the latest eight are shown here.",
     "map.lab.logEmpty": "No experiments recorded yet.",
     "map.lab.historyLine": "Bottle A: {a} | Bottle B: {b}",
     "map.lab.conditions.line":
@@ -410,8 +392,8 @@ export const MAP_MESSAGES = {
     "map.lab.oxygenHint": "密闭条件更利于发酵",
     "map.lab.phHint": "最适 pH 4–6",
     "map.lab.noSugar": "无糖",
-    "map.lab.anaerobic": "密闭",
-    "map.lab.aerobic": "敞口",
+    "map.lab.anaerobic": "密闭无氧",
+    "map.lab.aerobic": "敞口有氧",
     "map.lab.zoneCold": "低温",
     "map.lab.zoneOptimal": "适宜",
     "map.lab.zoneHot": "高温",
@@ -435,7 +417,7 @@ export const MAP_MESSAGES = {
     "map.lab.watchBubbles": "气泡说明发酵正在进行。",
     "map.lab.watchControl": "A、B两瓶的差异反映糖带来的变化。",
     "map.lab.logTitle": "实验记录",
-    "map.lab.logNote": "最近八次实验保存在本机浏览器中。",
+    "map.lab.logNote": "实验记录保存在本机浏览器中，这里显示最近八次。",
     "map.lab.logEmpty": "暂无实验记录。",
     "map.lab.historyLine": "A瓶：{a} | B瓶：{b}",
     "map.lab.conditions.line":
@@ -599,8 +581,8 @@ export const MAP_MESSAGES = {
     "map.lab.oxygenHint": "密閉条件は発酵に有利",
     "map.lab.phHint": "最適 pH 4–6",
     "map.lab.noSugar": "糖なし",
-    "map.lab.anaerobic": "密閉",
-    "map.lab.aerobic": "開放",
+    "map.lab.anaerobic": "密閉・酸素なし",
+    "map.lab.aerobic": "開放・酸素あり",
     "map.lab.zoneCold": "低温",
     "map.lab.zoneOptimal": "適温",
     "map.lab.zoneHot": "高温",
@@ -626,7 +608,8 @@ export const MAP_MESSAGES = {
     "map.lab.watchBubbles": "気泡は発酵が進んでいる合図です。",
     "map.lab.watchControl": "AとBの差が、糖によって変わった点です。",
     "map.lab.logTitle": "実験の記録",
-    "map.lab.logNote": "最新8回の実験はこのブラウザに保存されます。",
+    "map.lab.logNote":
+      "実験の記録はこのブラウザに保存され、ここには最新8回分が表示されます。",
     "map.lab.logEmpty": "実験の記録はまだありません。",
     "map.lab.historyLine": "A瓶：{a} | B瓶：{b}",
     "map.lab.conditions.line":
@@ -755,7 +738,7 @@ export function craftLabel(chineseCraft) {
 }
 
 export function craftDescription(chineseCraft) {
-  if (getLocale() === "zh") return "";
+  if (getLocale() === "zh") return CRAFT_TYPES[chineseCraft]?.desc || "";
   return CRAFT_TEXT[chineseCraft]?.[getLocale()]?.desc || "";
 }
 
