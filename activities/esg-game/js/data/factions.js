@@ -28,8 +28,9 @@ export const factions = [
     bgClass: "bg-sky-500",
     borderClass: "border-faction-isl",
     specialAbility: "CLIMATE_IMMUNITY",
-    description: "Immune to all climate-related negative events.",
-    abilityCN: "免疫所有气候类负面事件",
+    description:
+      "Immune to the sheep and sustainability-point losses of climate events; shared pasture health still falls.",
+    abilityCN: "免疫气候事件的羊/SP损失（共享牧场健康仍会下降）",
     initialSheep: 3,
   },
   {
@@ -45,7 +46,7 @@ export const factions = [
   },
   {
     id: "development",
-    name: "Development community",
+    name: "Development Community",
     colorClass: "text-faction-dev",
     bgClass: "bg-pink-500",
     borderClass: "border-faction-dev",

@@ -15,6 +15,7 @@ import {
   FlashEffect,
   PulseEffect,
 } from "./Effects.js";
+import { describeEffects } from "./event-effects.js";
 
 const eventTypeColors = {
   positive: {
@@ -246,17 +247,17 @@ export class EventDisplay {
 
     this.display.className = `event-display event-${event.type}`;
 
-    let effectsHtml = "";
-    const renderEffect = (delta, key) => {
-      if (!delta) return "";
-      const color = delta > 0 ? "text-emerald-600" : "text-red-600";
-      const sign = delta > 0 ? "+" : "";
-      return `<span class="${color} font-bold">${t(key, { value: `${sign}${delta}` })}</span>`;
+    const toneClass = {
+      positive: "text-emerald-600",
+      negative: "text-red-600",
+      neutral: "text-gray-500",
     };
-    effectsHtml += renderEffect(event.effects.healthDelta, "esg.effect.health");
-    effectsHtml += renderEffect(event.effects.sheepDelta, "esg.effect.sheep");
-    effectsHtml += renderEffect(event.effects.spDelta, "esg.effect.sp");
-    this.effects.innerHTML = effectsHtml;
+    this.effects.innerHTML = describeEffects(event)
+      .map(
+        (chip) =>
+          `<span class="${toneClass[chip.tone]} font-bold">${chip.text}</span>`,
+      )
+      .join("");
 
     this.placeholder.classList.add("hidden");
     this.content.classList.remove("hidden");

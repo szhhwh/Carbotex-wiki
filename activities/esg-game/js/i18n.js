@@ -80,7 +80,7 @@ export const ESG_MESSAGES = {
     "esg.collapse.repairTitle": "B) Scientific restoration",
     "esg.collapse.repairLead": "Take decisive action to protect and rebuild",
     "esg.collapse.repair1": "• Pasture health is restored to 5",
-    "esg.collapse.repair2": "• Every faction's flock is halved",
+    "esg.collapse.repair2": "• Every faction's flock is halved (rounded down)",
     "esg.collapse.repair3": "• Every faction gains +3 sustainability points",
     "esg.collapse.voting": "Voting status",
     "esg.end.title": "Game over",
@@ -139,6 +139,19 @@ export const ESG_MESSAGES = {
     "esg.effect.health": "{value} Pasture Health",
     "esg.effect.sheep": "{value} Sheep",
     "esg.effect.sp": "{value} Sustainability Points",
+    "esg.effect.immune": "{factions} immune",
+    "esg.effect.resource.sheep": "Sheep",
+    "esg.effect.resource.sp": "SP",
+    "esg.effect.resource.health": "Health",
+    "esg.effect.actionResource": "{action}: {value} {resource}",
+    "esg.effect.actionBonusHealth": "{action}: {value} Health",
+    "esg.effect.expandExtraSheep": "{action}: extra {value} Sheep",
+    "esg.effect.maintainSp": "{action}: {value} SP",
+    "esg.effect.minHerdSheep": "Herd ≥ {threshold}: {value} Sheep",
+    "esg.effect.banExpand": "Next round: Expand banned",
+    "esg.effect.factionSp": "{factions}: {value} SP",
+    "esg.effect.immuneSheep": "{factions} immune to Sheep loss",
+    "esg.effect.immuneSp": "{factions} immune to SP loss",
     "esg.rules.summary": "Game rules",
     "esg.rules.goalTitle": "Goal",
     "esg.rules.goal":
@@ -148,13 +161,13 @@ export const ESG_MESSAGES = {
       "Each round has three steps: read the random event, choose an action for each of the 5 factions (every card needs one), then select “End round” to resolve the round and move on. Any choice can be switched until you resolve. If the Industrial Syndicate wants to trade, trade first and then choose its action.",
     "esg.rules.actionsTitle": "Available actions",
     "esg.rules.actions":
-      '<li><span class="font-medium">Expand:</span> +1 sheep, −2 health (−1 for the first expansion by the Development community)</li><li><span class="font-medium">Maintain:</span> no change to the flock, −1 health</li><li><span class="font-medium">Restore:</span> −1 sheep, +1 sustainability point, +2 health (+3 for the Eco-pioneer)</li>',
+      '<li><span class="font-medium">Expand:</span> +1 sheep, −2 health (−1 for the first expansion by the Development Community)</li><li><span class="font-medium">Maintain:</span> no change to the flock, −1 health</li><li><span class="font-medium">Restore:</span> −1 sheep, +1 sustainability point, +2 health (+3 for the Eco-pioneer)</li>',
     "esg.rules.natureTitle": "Natural dynamics",
     "esg.rules.nature":
       "<li>Baseline natural decline: −1 health per round</li><li>Overload penalty: an extra −1 when total sheep ≥ health × 1.5</li><li>Severe overload: an extra −2 when total sheep ≥ health × 2</li>",
     "esg.rules.collapseTitle": "Collapse and endings",
     "esg.rules.collapse":
-      'The game runs 4 normal rounds (up to round 6 if a collapse happens in between). When health reaches 0, a vote is triggered: choosing "Take what is left" immediately grants 3 sheep, resets SP to 0 and scores the flock at half value; choosing "Scientific restoration" restores health and scores normally. Normal and restoration scoring: sheep + SP×2.',
+      'The game runs 4 normal rounds (up to round 6 if a collapse happens in between). When health reaches 0, a vote is triggered: choosing "Take what is left" immediately grants 3 sheep, resets SP to 0 and scores the flock at half value; choosing "Scientific restoration" restores health to 5, halves every flock (rounded down) and grants +3 SP, then scores normally. Normal and restoration scoring: sheep + SP×2.',
     "esg.tutorial.welcomeTitle": "Welcome to Tragedy of the Commons · ESG Game",
     "esg.tutorial.welcomeBody":
       "In this game you make decisions for all 5 factions at once. Read the event first, then give each faction one action and select “End round” to resolve the round.",
@@ -169,7 +182,7 @@ export const ESG_MESSAGES = {
       "There are 5 faction cards here. You need to choose one action for every card, and your choice stays switchable until you select “End round”.",
     "esg.tutorial.abilitiesTitle": "Meet the 5 factions (core abilities)",
     "esg.tutorial.abilitiesBody":
-      "Industrial Syndicate: one secret trade per round; Eco-pioneer: restoration heals +1 extra health; Island Alliance: immune to climate disasters; Resource Group: starts with a larger flock; Development community: the first expansion costs only −1 health.",
+      "Industrial Syndicate: one secret trade per round; Eco-pioneer: restoration heals +1 extra health; Island Alliance: immune to the sheep/SP losses of climate events (shared pasture health still falls); Resource Group: starts with a larger flock; Development Community: the first expansion costs only −1 health.",
     "esg.tutorial.actionsTitle": "Choosing actions",
     "esg.tutorial.actionsBody":
       'Expand = +1 sheep but −2 health; Maintain = −1 health; Restore = −1 sheep but +2 health and +1 SP. Beginner tip: once health drops below 8, favour "Restore".',
@@ -178,7 +191,7 @@ export const ESG_MESSAGES = {
       'Watch the round console at the top: it tells you how many factions have chosen ("{selected}/5"). Once all 5 have chosen, select “End round” to resolve the round.',
     "esg.tutorial.tradeTitle": "Secret trade",
     "esg.tutorial.tradeBody":
-      "The Industrial Syndicate may trade once per round (transferring 1 sheep). If the button is not shown, it has already acted and cannot trade this round.",
+      "The Industrial Syndicate may trade once per round (transferring 1 sheep). When the button is greyed out, its label explains why: it has already acted or traded, or has no sheep to transfer.",
     "esg.tutorial.eventsTitle": "Random events",
     "esg.tutorial.eventsBody":
       "One random event is drawn each round. It appears in the event box and takes part in the resolution.",
@@ -187,7 +200,7 @@ export const ESG_MESSAGES = {
       'Once all 5 factions have chosen, select "End round" to resolve the round. Any choice can be switched before that, and nothing resolves on its own.',
     "esg.tutorial.winTitle": "How to win",
     "esg.tutorial.winBody":
-      'Watch the leader panel in the round console: the highest total score when the game ends wins, and the current leader and total rounds update live. Normal scoring = sheep + SP×2; if "Take what is left" is chosen, scoring = sheep × 0.5 (rounded down).',
+      'Watch the leader panel in the round console: the highest total score when the game ends wins, and the current leader and total rounds update live. Normal scoring = sheep + SP×2; if "Take what is left" is chosen, scoring = sheep × 0.5 (rounded down). "Scientific restoration" also scores normally, after every flock is halved (rounded down) and +3 SP is granted.',
     "esg.tutorial.rulesTitle": "Game rules",
     "esg.tutorial.rulesBody": "Select here to read the full rules and scoring.",
     "esg.tutorial.prev": "Previous",
@@ -273,7 +286,7 @@ export const ESG_MESSAGES = {
     "esg.collapse.repairTitle": "B) 科学修复",
     "esg.collapse.repairLead": "采取激进措施进行保护重建",
     "esg.collapse.repair1": "• 健康值恢复至5",
-    "esg.collapse.repair2": "• 所有阵营羊群减半",
+    "esg.collapse.repair2": "• 所有阵营羊群减半（向下取整）",
     "esg.collapse.repair3": "• 所有阵营获得+3可持续点数",
     "esg.collapse.voting": "投票状态",
     "esg.end.title": "游戏结束",
@@ -327,6 +340,19 @@ export const ESG_MESSAGES = {
     "esg.effect.health": "{value} 健康值",
     "esg.effect.sheep": "{value} 羊群",
     "esg.effect.sp": "{value} 可持续点数",
+    "esg.effect.immune": "{factions}免疫",
+    "esg.effect.resource.sheep": "只羊",
+    "esg.effect.resource.sp": "SP",
+    "esg.effect.resource.health": "健康值",
+    "esg.effect.actionResource": "{action}：{value} {resource}",
+    "esg.effect.actionBonusHealth": "{action}：{value} 健康值",
+    "esg.effect.expandExtraSheep": "{action}：额外 {value} 只羊",
+    "esg.effect.maintainSp": "{action}：{value} SP",
+    "esg.effect.minHerdSheep": "羊群 ≥ {threshold}：{value} 只羊",
+    "esg.effect.banExpand": "下一回合禁止“扩大”",
+    "esg.effect.factionSp": "{factions}：{value} SP",
+    "esg.effect.immuneSheep": "{factions}免疫羊群损失",
+    "esg.effect.immuneSp": "{factions}免疫SP损失",
     "esg.rules.summary": "游戏规则说明",
     "esg.rules.goalTitle": "游戏目标",
     "esg.rules.goal":
@@ -336,13 +362,13 @@ export const ESG_MESSAGES = {
       "每回合按这 3 步：先看本回合的随机事件，再为 5 个阵营分别选择行动（每张卡都要选），最后点击“结束回合”结算并进入下一回合。结算前每个阵营的行动都可以更换。若工业集团要交易，请先交易再给工业集团选行动。",
     "esg.rules.actionsTitle": "可选行动",
     "esg.rules.actions":
-      '<li><span class="font-medium">扩大羊群：</span>羊群+1，健康值-2（发展中国家首次-1）</li><li><span class="font-medium">维持现状：</span>羊群不变，健康值-1</li><li><span class="font-medium">修复：</span>羊群-1，可持续点数+1，健康值+2（环保先锋+3）</li>',
+      '<li><span class="font-medium">扩大羊群：</span>羊群+1，健康值-2（发展中社区首次-1）</li><li><span class="font-medium">维持现状：</span>羊群不变，健康值-1</li><li><span class="font-medium">修复：</span>羊群-1，可持续点数+1，健康值+2（环保先锋+3）</li>',
     "esg.rules.natureTitle": "自然动态",
     "esg.rules.nature":
       "<li>基础自然衰减：每回合健康值-1</li><li>过载惩罚：总羊群≥健康值×1.5时额外-1</li><li>严重过载：总羊群≥健康值×2时额外-2</li>",
     "esg.rules.collapseTitle": "生态崩溃与结局",
     "esg.rules.collapse":
-      '游戏进行4个正常回合（若中途发生崩溃则最多进行到第6回合）。当健康值归零时触发投票：选择"竭泽而渔"会立即获得3只羊、SP清零，且最终得分按羊群的一半计算；选择"科学修复"会恢复健康并按正常计分。正常/修复计分：羊群 + SP×2。',
+      '游戏进行4个正常回合（若中途发生崩溃则最多进行到第6回合）。当健康值归零时触发投票：选择"竭泽而渔"会立即获得3只羊、SP清零，且最终得分按羊群的一半计算；选择"科学修复"会把健康值恢复到5、所有阵营羊群减半（向下取整）并获得+3 SP，之后按正常方式计分。正常/修复计分：羊群 + SP×2。',
     "esg.tutorial.welcomeTitle": "欢迎来到公地悲剧·ESG博弈游戏",
     "esg.tutorial.welcomeBody":
       "你这局要同时为5个阵营分别做决策。先看当前事件，再给5个阵营各选1次行动，然后点“结束回合”结算。",
@@ -357,7 +383,7 @@ export const ESG_MESSAGES = {
       "这里有5张阵营卡。你需要给每一张卡都选一个行动。结算前可以随时更换，点“结束回合”才会真正结算。",
     "esg.tutorial.abilitiesTitle": "先认识5个阵营（核心能力）",
     "esg.tutorial.abilitiesBody":
-      "工业集团：每回合可秘密交易1次；环保先锋：修复额外+1健康；岛国联盟：免疫气候灾害；资源集团：初始羊群更多；发展中国家：首次扩大仅-1健康。",
+      "工业集团：每回合可秘密交易1次；环保先锋：修复额外+1健康；岛国联盟：免疫气候事件的羊/SP损失（共享牧场健康仍会下降）；资源集团：初始羊群更多；发展中社区：首次扩大仅-1健康。",
     "esg.tutorial.actionsTitle": "选择行动",
     "esg.tutorial.actionsBody":
       "扩大=羊群+1但健康-2；维持=健康-1；修复=羊群-1但健康+2且SP+1。新手建议：健康值低于8时优先多选“修复”。",
@@ -366,7 +392,7 @@ export const ESG_MESSAGES = {
       "看顶部回合控制台：它会提示你“已选择X/5”。5个阵营都选完后，点“结束回合”结算并进入下一回合。",
     "esg.tutorial.tradeTitle": "秘密交易",
     "esg.tutorial.tradeBody":
-      "工业集团每回合可进行1次交易（转让1只羊）。若按钮暂未显示，说明工业集团已行动，本回合不可再交易。",
+      "工业集团每回合可进行1次交易（转让1只羊）。按钮置灰时，按钮文字会说明原因：已行动、已交易或没有可转让的羊。",
     "esg.tutorial.eventsTitle": "随机事件",
     "esg.tutorial.eventsBody":
       "每回合都会抽取一个随机事件，直接显示在事件框里并参与结算。",
@@ -375,7 +401,7 @@ export const ESG_MESSAGES = {
       "5个阵营都选好后，点“结束回合”结算本回合。结算前每个阵营的行动都可以更换，系统不会自动结算。",
     "esg.tutorial.winTitle": "怎么赢（胜利标准）",
     "esg.tutorial.winBody":
-      "看回合控制台中的领先信息：游戏结束时总分最高者获胜，并会实时显示当前领先者和总回合数。普通计分=羊群+SP×2；若选“竭泽而渔”，计分=羊群×0.5（向下取整）。",
+      "看回合控制台中的领先信息：游戏结束时总分最高者获胜，并会实时显示当前领先者和总回合数。普通计分=羊群+SP×2；若选“竭泽而渔”，计分=羊群×0.5（向下取整）。选择“科学修复”后羊群减半（向下取整）并获得+3 SP，再按普通方式计分。",
     "esg.tutorial.rulesTitle": "游戏规则",
     "esg.tutorial.rulesBody": "点击此处查看完整的游戏规则和计分方式。",
     "esg.tutorial.prev": "上一步",
@@ -461,7 +487,7 @@ export const ESG_MESSAGES = {
     "esg.collapse.repairTitle": "B) 科学的な回復",
     "esg.collapse.repairLead": "大胆な対策で保全と再建を行う",
     "esg.collapse.repair1": "• 健康度が5まで回復する",
-    "esg.collapse.repair2": "• 全陣営の羊が半分になる",
+    "esg.collapse.repair2": "• 全陣営の羊が半分になる（切り捨て）",
     "esg.collapse.repair3": "• 全陣営が持続可能性ポイント+3を獲得",
     "esg.collapse.voting": "投票状況",
     "esg.end.title": "ゲーム終了",
@@ -520,6 +546,19 @@ export const ESG_MESSAGES = {
     "esg.effect.health": "健康度 {value}",
     "esg.effect.sheep": "羊 {value}",
     "esg.effect.sp": "持続可能性ポイント {value}",
+    "esg.effect.immune": "{factions}は免疫",
+    "esg.effect.resource.sheep": "羊",
+    "esg.effect.resource.sp": "SP",
+    "esg.effect.resource.health": "健康度",
+    "esg.effect.actionResource": "{action}：{value} {resource}",
+    "esg.effect.actionBonusHealth": "{action}：健康度{value}",
+    "esg.effect.expandExtraSheep": "{action}：さらに羊{value}",
+    "esg.effect.maintainSp": "{action}：SP{value}",
+    "esg.effect.minHerdSheep": "羊{threshold}頭以上：羊{value}",
+    "esg.effect.banExpand": "次のラウンドは「拡大」禁止",
+    "esg.effect.factionSp": "{factions}：SP{value}",
+    "esg.effect.immuneSheep": "{factions}は羊の損失を無効化",
+    "esg.effect.immuneSp": "{factions}はSPの損失を無効化",
     "esg.rules.summary": "ゲームルール",
     "esg.rules.goalTitle": "ゲームの目標",
     "esg.rules.goal":
@@ -535,7 +574,7 @@ export const ESG_MESSAGES = {
       "<li>自然減少：毎ラウンド健康度-1</li><li>過放牧ペナルティ：羊の合計≧健康度×1.5でさらに-1</li><li>深刻な過放牧：羊の合計≧健康度×2でさらに-2</li>",
     "esg.rules.collapseTitle": "崩壊とエンディング",
     "esg.rules.collapse":
-      "ゲームは通常4ラウンド（途中で崩壊した場合は最大6ラウンド）行います。健康度が0になると投票が発生します。「取り尽くす」を選ぶとただちに羊3頭を獲得し、SPは0になり、最終得点は羊の半分で計算されます。「科学的な回復」を選ぶと健康度が戻り、通常どおり得点します。通常・回復時の得点：羊 + SP×2。",
+      "ゲームは通常4ラウンド（途中で崩壊した場合は最大6ラウンド）行います。健康度が0になると投票が発生します。「取り尽くす」を選ぶとただちに羊3頭を獲得し、SPは0になり、最終得点は羊の半分で計算されます。「科学的な回復」を選ぶと健康度が5に戻り、全陣営の羊が半分（切り捨て）になり、SP+3を獲得してから通常どおり得点します。通常・回復時の得点：羊 + SP×2。",
     "esg.tutorial.welcomeTitle": "コモンズの悲劇・ESGゲームへようこそ",
     "esg.tutorial.welcomeBody":
       "このゲームでは5つの陣営すべての意思決定を同時に担当します。まず現在のイベントを確認し、各陣営に1つずつ行動を選んでから「ラウンド終了」で集計します。",
@@ -550,7 +589,7 @@ export const ESG_MESSAGES = {
       "ここに5枚の陣営カードがあります。すべてのカードに行動を1つ選ぶ必要があります。集計前なら何度でも選び直せるので、決まったら「ラウンド終了」を押します。",
     "esg.tutorial.abilitiesTitle": "5つの陣営の能力を知る",
     "esg.tutorial.abilitiesBody":
-      "産業シンジケート：毎ラウンド秘密取引が1回できる。エコ先駆者：回復で健康度が+1多く回復。島国連盟：気候災害を無効化。資源グループ：初期の羊が多い。開発途上コミュニティ：初回の拡大は健康度-1のみ。",
+      "産業シンジケート：毎ラウンド秘密取引が1回できる。エコ先駆者：回復で健康度が+1多く回復。島国連盟：気候イベントによる羊・SPの損失を無効化（共有の牧草地健康度は低下）。資源グループ：初期の羊が多い。開発途上コミュニティ：初回の拡大は健康度-1のみ。",
     "esg.tutorial.actionsTitle": "行動の選択",
     "esg.tutorial.actionsBody":
       "拡大＝羊+1だが健康度-2。維持＝健康度-1。回復＝羊-1だが健康度+2かつSP+1。初心者への助言：健康度が8を下回ったら「回復」を多めに選びましょう。",
@@ -559,7 +598,7 @@ export const ESG_MESSAGES = {
       "上部のラウンドコンソールを見てください。「{selected}/5」と表示されるので、5陣営すべて選んだら「ラウンド終了」で集計します。",
     "esg.tutorial.tradeTitle": "秘密取引",
     "esg.tutorial.tradeBody":
-      "産業シンジケートは毎ラウンド1回取引できます（羊1頭を譲渡）。ボタンが表示されていない場合はすでに行動済みで、このラウンドは取引できません。",
+      "産業シンジケートは毎ラウンド1回取引できます（羊1頭を譲渡）。ボタンが灰色のときは、すでに行動済み・取引済み、または譲渡できる羊がいないことを示します。",
     "esg.tutorial.eventsTitle": "ランダムイベント",
     "esg.tutorial.eventsBody":
       "毎ラウンド1つランダムイベントが引かれ、現在のイベント欄に表示されて集計に反映されます。",
@@ -568,7 +607,7 @@ export const ESG_MESSAGES = {
       "5陣営すべて選び終えたら「ラウンド終了」で集計します。集計前なら選択は何度でも変更でき、自動では集計されません。",
     "esg.tutorial.winTitle": "勝ち方（勝利条件）",
     "esg.tutorial.winBody":
-      "ラウンドコンソールの首位パネルを見てください。ゲーム終了時に合計得点が最も高い陣営が勝ち、現在の首位と総ラウンド数がリアルタイムで表示されます。通常の得点＝羊＋SP×2。「取り尽くす」を選んだ場合は羊×0.5（切り捨て）になります。",
+      "ラウンドコンソールの首位パネルを見てください。ゲーム終了時に合計得点が最も高い陣営が勝ち、現在の首位と総ラウンド数がリアルタイムで表示されます。通常の得点＝羊＋SP×2。「取り尽くす」を選んだ場合は羊×0.5（切り捨て）。「科学的な回復」は全陣営の羊が半分（切り捨て）になり、SP+3を得たうえで通常どおり得点します。",
     "esg.tutorial.rulesTitle": "ゲームルール",
     "esg.tutorial.rulesBody":
       "ここを押すと完全なルールと得点方法を確認できます。",
@@ -605,7 +644,7 @@ const EVENT_TEXT = {
   evt_green_tech: {
     zh: {
       title: "绿色技术突破",
-      desc: "新的可持续技术出现。选择“修复/维持”的阵营额外恢复 +1 健康值。",
+      desc: "新的可持续技术出现。选择“修复”的阵营额外恢复 +1 健康值。",
     },
     ja: {
       title: "グリーンテックの突破",
@@ -662,21 +701,21 @@ const EVENT_TEXT = {
   evt_climate_disaster: {
     zh: {
       title: "极端气候灾害",
-      desc: "恶劣天气重创公共资源。-3 牧场健康，所有阵营 -1 只羊（岛国联盟免疫）。",
+      desc: "恶劣天气重创公共资源。-3 牧场健康，所有非免疫阵营 -1 只羊（岛国联盟免疫）。",
     },
     ja: {
       title: "異常気象災害",
-      desc: "悪天候が共有資源を直撃しました。健康度-3、全陣営が羊-1（島国連盟は無効化）。",
+      desc: "悪天候が共有資源を直撃しました。健康度-3、免疫を持つ陣営以外は羊-1（島国連盟は無効化）。",
     },
   },
   evt_price_crash: {
     zh: {
       title: "资源价格暴跌",
-      desc: "市场崩溃惩罚过度生产。选择“扩大”的阵营不但没有收益，反而 -2 只羊。",
+      desc: "市场崩溃惩罚过度生产。选择“扩大”的阵营在通常 +1 之外额外 -2 只羊，净 -1。",
     },
     ja: {
       title: "資源価格の暴落",
-      desc: "市場の崩壊が過剰生産を罰します。「拡大」を選んだ陣営は増えるどころか羊-2となります。",
+      desc: "市場の崩壊が過剰生産を罰します。「拡大」を選んだ陣営は通常の+1に加えてさらに羊-2、差し引き-1となります。",
     },
   },
   evt_overgrazing_crisis: {
@@ -699,37 +738,37 @@ const EVENT_TEXT = {
   evt_drought: {
     zh: {
       title: "长期干旱",
-      desc: "缺水损害生态系统。-2 牧场健康，所有阵营 -1 SP。",
+      desc: "缺水损害生态系统。-2 牧场健康，所有非免疫阵营 -1 SP（岛国联盟免疫）。",
     },
     ja: {
       title: "長期の干ばつ",
-      desc: "水不足が生態系を損ないました。健康度-2、全陣営がSP-1。",
+      desc: "水不足が生態系を損ないました。健康度-2、免疫を持つ陣営以外はSP-1（島国連盟は無効化）。",
     },
   },
   evt_wildfire: {
     zh: {
       title: "野火冲击",
-      desc: "野火摧毁牧场。-3 牧场健康，所有阵营 -1 只羊。",
+      desc: "野火摧毁牧场。-3 牧场健康，所有非免疫阵营 -1 只羊（岛国联盟免疫）。",
     },
     ja: {
       title: "山火事の衝撃",
-      desc: "山火事が牧草地を焼きました。健康度-3、全陣営が羊-1。",
+      desc: "山火事が牧草地を焼きました。健康度-3、免疫を持つ陣営以外は羊-1（島国連盟は無効化）。",
     },
   },
   evt_pandemic_supply: {
     zh: {
       title: "供应链中断",
-      desc: "物流崩溃打击过度扩张的阵营。选择“扩大”的阵营 -2 只羊。",
+      desc: "物流崩溃打击过度扩张的阵营。选择“扩大”的阵营在通常 +1 之外额外 -2 只羊，净 -1。",
     },
     ja: {
       title: "サプライチェーンの混乱",
-      desc: "物流の崩壊が過剰拡大した陣営を直撃します。「拡大」を選んだ陣営は羊-2。",
+      desc: "物流の崩壊が過剰拡大した陣営を直撃します。「拡大」を選んだ陣営は通常の+1に加えてさらに羊-2、差し引き-1。",
     },
   },
   evt_tech_transition: {
     zh: {
       title: "技术转型",
-      desc: "产业转向。所有阵营 -1 只羊，但“工业集团”和“发展中国家” +2 SP。",
+      desc: "产业转向。所有阵营 -1 只羊，但“工业集团”和“发展中社区” +2 SP。",
     },
     ja: {
       title: "技術の転換",
@@ -772,15 +811,22 @@ const FACTION_TEXT = {
     ja: { name: "エコ先駆者", ability: "回復行動で健康度がさらに+1" },
   },
   island_alliance: {
-    zh: { name: "岛国联盟", ability: "免疫所有气候类负面事件" },
-    ja: { name: "島国連盟", ability: "すべての気候系の悪影響を無効化" },
+    zh: {
+      name: "岛国联盟",
+      ability: "免疫气候事件的羊/SP损失（共享牧场健康仍会下降）",
+    },
+    ja: {
+      name: "島国連盟",
+      ability:
+        "気候イベントによる羊・SPの損失を無効化（共有の牧草地健康度は低下）",
+    },
   },
   resource_group: {
     zh: { name: "资源集团", ability: "初始羊群更多（开局5只）" },
     ja: { name: "資源グループ", ability: "初期の羊が多い（開始時5頭）" },
   },
   development: {
-    zh: { name: "发展中国家", ability: "首次“扩大”仅消耗-1点牧场健康" },
+    zh: { name: "发展中社区", ability: "首次“扩大”仅消耗-1点牧场健康" },
     ja: {
       name: "開発途上コミュニティ",
       ability: "初回の「拡大」は健康度-1のみ",

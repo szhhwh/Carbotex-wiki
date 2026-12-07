@@ -1,3 +1,5 @@
+import { applyEventEffects } from "./event-effects.js";
+
 export const GameRules = {
   applyAction: (state, playerId, action) => {
     state.currentRound.actions[playerId] = action;
@@ -67,12 +69,6 @@ export const GameRules = {
         if (playerId === "eco_pioneer") {
           healthDelta += 1;
         }
-
-        if (
-          state.currentRound.event?.effects?.condition === "REPAIR_BONUS_HEALTH"
-        ) {
-          healthDelta += state.currentRound.event.effects.conditionValue;
-        }
       }
     });
 
@@ -80,48 +76,7 @@ export const GameRules = {
     // the log.
 
     if (state.currentRound.event) {
-      const effect = state.currentRound.event.effects;
-      healthDelta += effect.healthDelta || 0;
-
-      if (effect.globalEffect === "BAN_EXPAND") {
-        state.global.banExpandRounds = 1;
-      }
-
-      const actions = state.currentRound.actions || {};
-
-      state.players.forEach((p) => {
-        if (!state.currentRound.event.immuneFactions.includes(p.id)) {
-          p.sp += effect.spDelta || 0;
-          p.sheep += effect.sheepDelta || 0;
-        }
-
-        if (
-          effect.condition === "MAINTAIN_BONUS_SP" &&
-          actions[p.id] === "maintain"
-        ) {
-          p.sp += effect.conditionValue || 0;
-        }
-
-        if (
-          effect.condition === "EXPAND_PENALTY_SHEEP" &&
-          actions[p.id] === "expand"
-        ) {
-          p.sheep += effect.conditionValue || 0;
-        }
-
-        if (
-          effect.condition === "LARGE_HERD_PENALTY" &&
-          p.sheep >= (effect.conditionThreshold || 0)
-        ) {
-          p.sheep += effect.conditionValue || 0;
-        }
-
-        if (effect.specificFactionSp && effect.specificFactionSp[p.id]) {
-          p.sp += effect.specificFactionSp[p.id];
-        }
-
-        if (p.sheep < 0) p.sheep = 0;
-      });
+      healthDelta += applyEventEffects(state, state.currentRound.event);
     }
 
     // 每回合结束时的自然衰减
