@@ -4,6 +4,7 @@ import svgr from "vite-plugin-svgr";
 import { readdirSync, readFileSync, rmSync } from "node:fs";
 import { stringToSlug } from "./src/utils/stringToSlug";
 import { generateReferences } from "./scripts/generate-references.mjs";
+import activityI18n from "./scripts/vite-activity-i18n.mjs";
 
 // The opening must paint before React, application CSS, or external assets load.
 function openingScreen(): Plugin {
@@ -100,6 +101,7 @@ export default () => {
     base,
     plugins: [
       openingScreen(),
+      activityI18n(),
       react(),
       svgr(),
       references(),

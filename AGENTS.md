@@ -18,10 +18,15 @@ Read **[README.md](README.md)** first — it covers the stack, where to edit
 ## Commands
 
 - `yarn dev` — dev server (base path `/ouc-haide/`)
-- `yarn codegen` — regenerate derived TypeScript from source assets
+- `yarn codegen` — regenerate derived TypeScript and the activity message JSON,
+  and clear any static activity text
 - `yarn codegen:check` — verify generated files are current without writing
-- `yarn build` — `yarn codegen && tsc && vite build`; generate, type-check and
-  bundle, must pass before committing
+- `yarn i18n:check` — verify the generated activity message JSON is current and
+  the activity HTML contains no duplicated English
+- `yarn i18n:sync` — regenerate the activity message JSON and strip any static
+  English left in the HTML
+- `yarn build` — `yarn codegen:check && tsc && vite build`; verify generated
+  files and static fallbacks, type-check and bundle, must pass before committing
 - `yarn lint` — eslint (`--max-warnings 0`, zero tolerance)
 - `yarn format` — prettier across the project
 - `git commit` is intercepted by the Claude Code PreToolUse hook, which runs
@@ -90,6 +95,11 @@ Read **[README.md](README.md)** first — it covers the stack, where to edit
 - **Static assets**: fonts/images must be uploaded to static.igem.wiki and
   referenced from there (no Google Fonts or other CDNs); npm dependencies are
   bundled locally and are exempt from this rule
+- **Activity fallback text**: `activities/*/index.html` contains only empty
+  `data-i18n` hooks; the Vite plugin injects English from
+  `activities/activity-messages.en.json` at serve/build time. That JSON is
+  generated from the activity dictionaries — edit the dictionary, then run
+  `yarn i18n:sync`; `yarn i18n:check` (and `yarn build`) fails on drift.
 - **vite.config.ts** may only import zero-dependency leaf modules (e.g.
   `src/utils/stringToSlug`); importing the `src/utils` barrel pulls the whole
   app (via `getPathMapping → routes.ts → pages`) into esbuild's config
