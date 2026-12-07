@@ -188,7 +188,7 @@ function SecondStage() {
       <div className={styles.secondContent}>
         <p className={clsx(styles.copy, styles.secondCopy)} data-second-copy="">
           In the second stage, the engineered marine yeast{" "}
-          <i>Aureobasidium pullulans</i> A08 is used. By overexpressing
+          <i>Aureobasidium melanogenum</i> A08 is used. By overexpressing
           AraR/XlnR, xylose utilization is significantly enhanced, while
           overexpression of the best-performing PYC gene increases malic acid
           precursor supply, efficiently converting the mixed sugars into
