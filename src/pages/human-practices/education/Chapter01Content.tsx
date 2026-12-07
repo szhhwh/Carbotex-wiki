@@ -383,7 +383,7 @@ export function Chapter01Content() {
       </p>
       <p>
         (1) <strong>Empowering the Next Generation</strong>: Students made up{" "}
-        <strong>93.8%</strong> of our audience, with <strong>75.5%</strong>{" "}
+        <strong>93.4%</strong> of our audience, with <strong>75.7%</strong>{" "}
         under the age of 18, demonstrating our strong impact on youth STEM
         enlightenment.
       </p>
@@ -395,7 +395,7 @@ export function Chapter01Content() {
       </p>
       <p>
         (3) <strong>Championing Gender Equality</strong>: A highly balanced
-        gender distribution <strong>(54.1% male, 46.0% female)</strong>{" "}
+        gender distribution <strong>(54.0% male, 46.0% female)</strong>{" "}
         underscores our dedication to equal-opportunity science education.
       </p>
       <h5>1.4.2 Verified Educational Impact</h5>
