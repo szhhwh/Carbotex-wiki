@@ -2,18 +2,8 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Cite } from "../article/References";
 
-const CITATION_KEYS: Record<string, string> = {
-  ISO14040_2006: "ISO14040",
-  ISO14044_2006: "ISO14044",
-  Liu2023CBS: "liu2023cornbioconversion",
-};
-
 const TOKEN_PATTERN =
   /(\*\*[\s\S]+?\*\*|\*[^*\n]+?\*|\[[^\]]+\]\([^)]+\)|\{\{cite:[^}]+\}\})/g;
-
-function citationKey(key: string) {
-  return CITATION_KEYS[key] ?? key;
-}
 
 function renderInline(text: string, prefix: string): ReactNode[] {
   const nodes: ReactNode[] = [];
@@ -42,7 +32,7 @@ function renderInline(text: string, prefix: string): ReactNode[] {
       const keys = token
         .slice("{{cite:".length, -2)
         .split(",")
-        .map((entry) => citationKey(entry.trim()))
+        .map((entry) => entry.trim())
         .filter(Boolean);
       nodes.push(<Cite key={key} k={keys} />);
     } else {

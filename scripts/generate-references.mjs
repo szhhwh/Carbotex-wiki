@@ -4,23 +4,52 @@
 //   - by `yarn codegen` before type checking and production builds;
 //   - by the Vite dev server when it starts or the .bib file changes.
 //
+// In-text citations are collected from src/pages and src/data, including
+// {{cite:...}} tokens rendered by IhpRichText.
+//
 // The generated module is the only thing the browser bundle sees — citation-js
 // itself stays on the Node side, so nothing external is loaded at runtime
 // (iGEM requires all assets to be served from iGEM infrastructure).
 
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import Cite from "citation-js";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-const BIB_PATH = join(ROOT, "src", "data", "references.bib");
-const OUT_PATH = join(ROOT, "src", "data", "references.generated.ts");
-const PAGES_DIR = join(ROOT, "src", "pages");
+const SRC_DIR = join(ROOT, "src");
+const DATA_DIR = join(SRC_DIR, "data");
+const PAGES_DIR = join(SRC_DIR, "pages");
+const BIB_PATH = join(DATA_DIR, "references.bib");
+const OUT_PATH = join(DATA_DIR, "references.generated.ts");
+const BIB_LABEL = relative(ROOT, BIB_PATH);
+const OUT_LABEL = relative(ROOT, OUT_PATH);
 
-/** Collects every citation key used via <Cite k="..." /> under src/pages. */
+/**
+ * Collects every citation key used under src/pages and src/data: literal
+ * <Cite k="..." /> tags plus {{cite:...}} tokens rendered by IhpRichText.
+ *
+ * Only .tsx files are scanned. The generated .ts module documents
+ * `<Cite k="..." />` in a comment, which would otherwise be collected as a
+ * real citation.
+ */
 function collectCiteKeys() {
   const keys = new Set();
+
+  const addCiteKeys = (tag) => {
+    for (const attr of tag.matchAll(/(?:\s|^)k\s*=\s*(?:"[^"]+"|\{[^}]*\})/g)) {
+      for (const key of attr[0].matchAll(/"([^"]+)"/g)) {
+        keys.add(key[1]);
+      }
+    }
+  };
+
+  const addTokenKeys = (token) => {
+    for (const part of token.split(",")) {
+      const key = part.trim();
+      if (key) keys.add(key);
+    }
+  };
 
   const visit = (directory) => {
     for (const entry of readdirSync(directory, { withFileTypes: true })) {
@@ -33,32 +62,30 @@ function collectCiteKeys() {
 
       const source = readFileSync(path, "utf8");
       for (const tag of source.matchAll(/<Cite\b[^>]*>/g)) {
-        for (const attr of tag[0].matchAll(
-          /\bk\s*=\s*(?:"([^"]+)"|\{([^}]*)\})/g,
-        )) {
-          for (const key of attr[0].matchAll(/"([^"]+)"/g)) {
-            keys.add(key[1]);
-          }
-        }
+        addCiteKeys(tag[0]);
+      }
+      // Keep this pattern in sync with TOKEN_PATTERN in IhpRichText.tsx.
+      for (const token of source.matchAll(/\{\{cite:([^}]+)\}\}/g)) {
+        addTokenKeys(token[1]);
       }
     }
   };
 
   visit(PAGES_DIR);
+  visit(DATA_DIR);
   return keys;
 }
 
 /** Formats one CSL entry as APA-7-style HTML, without wrapper markup. */
 function formatEntry(entry) {
   const formattedEntry = { ...entry };
-  const author =
-    entry.author?.length === 1
-      ? (entry.author[0].literal ?? entry.author[0].family)
-      : undefined;
 
   // APA omits a publisher that is also the sole author.
-  if (entry.type === "report" && author && author === entry.publisher) {
-    delete formattedEntry.publisher;
+  if (entry.type === "report" && entry.author?.length === 1) {
+    const author = entry.author[0].literal ?? entry.author[0].family;
+    if (author && author === entry.publisher) {
+      delete formattedEntry.publisher;
+    }
   }
 
   const html = new Cite(formattedEntry).format("bibliography", {
@@ -103,39 +130,33 @@ function autolinkUrls(html) {
  */
 export function generateReferences({ strict = true, check = false } = {}) {
   if (!existsSync(BIB_PATH)) {
-    console.warn(
-      `[references] ${BIB_PATH} not found — ${
-        check ? "generated output is missing" : "writing an empty list"
-      }.`,
-    );
-    writeGenerated([], [], check);
+    const message = `[references] ${BIB_LABEL} not found`;
+    if (check) throw new Error(message);
+    console.warn(`${message} — keeping ${OUT_LABEL} unchanged`);
     return;
   }
 
   const cite = new Cite(readFileSync(BIB_PATH, "utf8"));
 
   // Guard against duplicate BibTeX keys (they would silently shadow entries).
-  const seen = new Set();
+  const bibKeys = new Set();
+  const entries = [];
   for (const entry of cite.data) {
-    if (seen.has(entry.id)) {
+    if (bibKeys.has(entry.id)) {
       throw new Error(
-        `[references] duplicate BibTeX key "${entry.id}" in src/data/references.bib`,
+        `[references] duplicate BibTeX key "${entry.id}" in ${BIB_LABEL}`,
       );
     }
-    seen.add(entry.id);
+    bibKeys.add(entry.id);
+    entries.push({ key: entry.id, html: formatEntry(entry) });
   }
-
-  const entries = cite.data.map((entry) => ({
-    key: entry.id,
-    html: formatEntry(entry),
-  }));
 
   // Fail the build when a page cites a key that is missing from the .bib file,
   // so a typo can never silently drop a citation from the wiki.
   const usedKeys = collectCiteKeys();
-  const missing = [...usedKeys].filter((key) => !seen.has(key));
+  const missing = [...usedKeys].filter((key) => !bibKeys.has(key));
   if (missing.length > 0) {
-    const message = `[references] cited in <Cite /> but missing from src/data/references.bib: ${missing
+    const message = `[references] cited in content but missing from ${BIB_LABEL}: ${missing
       .map((key) => `"${key}"`)
       .join(", ")}`;
     if (strict) {
@@ -145,6 +166,8 @@ export function generateReferences({ strict = true, check = false } = {}) {
   }
 
   const unused = entries.filter(({ key }) => !usedKeys.has(key));
+  // `codegen:check` runs on every build; only `yarn dev` / `yarn codegen`
+  // should print the "not cited" hint.
   if (unused.length > 0 && !check) {
     console.info(
       `[references] present in .bib but not cited anywhere yet: ${unused
@@ -153,10 +176,10 @@ export function generateReferences({ strict = true, check = false } = {}) {
     );
   }
 
-  writeGenerated(entries, [...usedKeys], check);
+  writeGenerated(entries, entries.length - unused.length, check);
 }
 
-function writeGenerated(entries, usedKeys, check) {
+function writeGenerated(entries, citedCount, check) {
   const lines = entries.map(
     ({ key, html }) =>
       `  { key: ${JSON.stringify(key)}, html: ${JSON.stringify(html)} },`,
@@ -183,20 +206,19 @@ export const referenceByKey: Record<string, ReferenceEntry> = Object.fromEntries
   // the mtime on every `yarn dev` start and makes Vite restart the server.
   const current = existsSync(OUT_PATH) ? readFileSync(OUT_PATH, "utf8") : null;
   if (current === source) {
-    if (!check) console.info(`[references] ${OUT_PATH} is already up to date`);
+    if (!check) console.info(`[references] ${OUT_LABEL} is already up to date`);
     return;
   }
   if (check) {
     throw new Error(
-      `[references] ${OUT_PATH} is missing or stale; run \`yarn codegen\``,
+      `[references] ${OUT_LABEL} is missing or stale; run \`yarn codegen\``,
     );
   }
   writeFileSync(OUT_PATH, source, "utf8");
 
-  const cited = usedKeys.length;
   const total = entries.length;
   console.info(
-    `[references] generated ${OUT_PATH} (${total} entr${total === 1 ? "y" : "ies"}, ${cited} cited on pages)`,
+    `[references] generated ${OUT_LABEL} (${total} entr${total === 1 ? "y" : "ies"}, ${citedCount} cited in content)`,
   );
 }
 
