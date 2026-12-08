@@ -23,25 +23,23 @@ function localMedia(
 
 export const chapter01Figure2Composite = {
   id: "chapter-01-figure-2",
-  src: `${mediaRoot}/1-3-figure-2.avif`,
+  src: `${mediaRoot}/1-3.avif`,
   alt: "Figure 2 composite: A, three pre-outreach speaker-training sessions; B, academic backgrounds of 171 outreach speakers.",
-  ratio: "1366 / 768",
+  ratio: "3326 / 1942",
 };
 
 export const chapter01Figure3Composite = {
   id: "chapter-01-figure-3",
-  src: `${mediaRoot}/1-4-1-figure-3.avif`,
+  src: `${mediaRoot}/1-4-1.avif`,
   alt: "Figure 3 composite: A, geographic coverage across China; B, age distribution; C, occupational composition; D, gender distribution.",
-  ratio: "735 / 735",
+  ratio: "2556 / 2829",
 };
 
 export const chapter01Figure4Composite = {
   id: "chapter-01-figure-4",
-  src: `${mediaRoot}/1-4-2-figure-4.avif`,
+  src: `${mediaRoot}/1-4-2.avif`,
   alt: "Figure 4 composite: A, changes in understanding before and after the lecture; B, audience-reported learning outcomes; C, perceived contributions of synthetic biology.",
-  // Crop the source's vertical whitespace while keeping all three panels visible.
-  ratio: "1366 / 400",
-  objectFit: "cover" as const,
+  ratio: "4000 / 898",
 };
 
 export const chapter02ActivityTwo: MediaImage[] = [
@@ -113,21 +111,21 @@ export const chapter03Figure5: MediaImage[] = [
 
 export const chapter06Figure6Composite = {
   id: "chapter-06-figure-6",
-  src: `${mediaRoot}/6-3-2-figure-6.avif`,
+  src: `${mediaRoot}/6-3-2.avif`,
   alt: "Figure 6 composite: A, participants reading the Initial Investigation Dossier; B, examining displayed samples; C, playing the genetic dossier card game; D, using the RNA deduction worksheet; E, conducting a simulated safe experiment; F, making a final decision; G, a previous-round player leading the debriefing.",
-  ratio: "1366 / 768",
+  ratio: "2686 / 1335",
 };
 
 export const chapter08Figure15Composite = {
   id: "chapter-08-figure-15",
-  src: `${mediaRoot}/8-figure-15.avif`,
+  src: `${mediaRoot}/15.avif`,
   alt: "Figure 15 composite showing six WeChat posts about the project, synthetic biology, outreach, the escape-room activity, research visits, and team exchanges.",
-  ratio: "1366 / 768",
+  ratio: "1330 / 564",
 };
 
 export const chapter08Figure16Composite = {
   id: "chapter-08-figure-16",
-  src: `${mediaRoot}/figure-16.avif`,
+  src: `${mediaRoot}/16.avif`,
   alt: "Figure 16 composite: A, cartoon fermentation-vessel illustrations; B, team logo; C, original cartoon characters including the mascot; D, acrylic badges and a shaker-shaped keychain.",
-  ratio: "1366 / 768",
+  ratio: "2626 / 1889",
 };
