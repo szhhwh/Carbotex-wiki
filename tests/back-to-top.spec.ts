@@ -84,7 +84,7 @@ test.describe("back to top", () => {
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   });
 
-  test("keeps the floating mascot hit target limited to the artwork", async ({
+  test("aligns the floating mascot hit target with the artwork", async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -95,26 +95,31 @@ test.describe("back to top", () => {
 
     const button = page.locator(BACK_TO_TOP);
     await expect(button).toHaveAttribute("data-visible", "true");
-    const hit = await button.evaluate((element) => {
+    const hit = await button.evaluate((element, selector) => {
       const artwork = element.querySelector("svg");
       if (!artwork) throw new Error("Back-to-top artwork is missing");
       const artRect = artwork.getBoundingClientRect();
       const buttonRect = element.getBoundingClientRect();
-      const artTopLeft = document.elementFromPoint(
-        artRect.left + 2,
-        artRect.top + 2,
-      );
-      const center = document.elementFromPoint(
-        buttonRect.left + buttonRect.width / 2,
-        buttonRect.top + buttonRect.height / 2,
-      );
-      return {
-        artTopLeft: artTopLeft?.tagName,
-        center: center?.tagName,
+      const upperPoint = {
+        x: artRect.left + artRect.width / 2,
+        y: artRect.top + artRect.height * 0.2,
       };
-    });
+      const upperHit = document.elementFromPoint(upperPoint.x, upperPoint.y);
+      return {
+        coversArtwork:
+          Math.abs(buttonRect.left - artRect.left) <= 1 &&
+          Math.abs(buttonRect.top - artRect.top) <= 1 &&
+          Math.abs(buttonRect.width - artRect.width) <= 1 &&
+          Math.abs(buttonRect.height - artRect.height) <= 1,
+        upperHitsButton: upperHit?.closest(selector) === element,
+        upperPoint,
+      };
+    }, BACK_TO_TOP);
 
-    expect(hit.artTopLeft).not.toBe("BUTTON");
-    expect(hit.center).toBe("BUTTON");
+    expect(hit.coversArtwork).toBe(true);
+    expect(hit.upperHitsButton).toBe(true);
+
+    await page.mouse.click(hit.upperPoint.x, hit.upperPoint.y);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   });
 });

@@ -1,12 +1,11 @@
 .button {
   --art-width: clamp(6.6rem, 8.4vw, 8.8rem);
-  --target-width: calc(var(--art-width) * 0.72);
   position: fixed;
   z-index: 1090;
   right: clamp(0.8rem, 2.2vw, 1.6rem);
   bottom: clamp(0.85rem, 2.2vw, 1.5rem);
-  width: var(--target-width);
-  height: calc(var(--target-width) * 0.72);
+  width: var(--art-width);
+  aspect-ratio: 482.51 / 347.96;
   padding: 0;
   border: 0;
   background: transparent;
@@ -37,14 +36,12 @@
 
 .art {
   position: absolute;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   display: block;
-  width: var(--art-width);
-  height: auto;
+  width: 100%;
+  height: 100%;
   max-width: none;
   overflow: visible;
-  pointer-events: none;
   transform: translateZ(0);
   transform-origin: 50% 70%;
   transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -228,7 +225,6 @@
 @media (max-width: 640px) {
   .button {
     --art-width: 5.55rem;
-    --target-width: calc(var(--art-width) * 0.82);
     right: 0.65rem;
     bottom: 0.65rem;
   }

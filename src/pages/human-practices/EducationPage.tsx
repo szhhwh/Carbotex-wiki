@@ -432,6 +432,7 @@ const workflowRingOrder = [0, 4, 3, 2, 1] as const;
 
 function WorkflowExplorer({ describedBy }: { describedBy?: string }) {
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [closing, setClosing] = useState(false);
   const active = workflowNodes.find(([id]) => id === activeId);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);
@@ -448,13 +449,43 @@ function WorkflowExplorer({ describedBy }: { describedBy?: string }) {
     };
   }, [activeId]);
 
+  useEffect(() => {
+    if (!closing) return;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      dialog.close();
+    };
+    const onAnimationEnd = (event: AnimationEvent) => {
+      if (event.target === dialog) finish();
+    };
+    dialog.addEventListener("animationend", onAnimationEnd);
+    const fallback = window.setTimeout(finish, 240);
+
+    return () => {
+      window.clearTimeout(fallback);
+      dialog.removeEventListener("animationend", onAnimationEnd);
+    };
+  }, [closing]);
+
   const openNode = (id: string, opener: HTMLButtonElement) => {
     openerRef.current = opener;
+    setClosing(false);
     setActiveId(id);
   };
 
   const closeDialog = () => {
-    dialogRef.current?.close();
+    const dialog = dialogRef.current;
+    if (!dialog?.open || closing) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      dialog.close();
+      return;
+    }
+    setClosing(true);
   };
 
   const imageFile = active?.[3];
@@ -509,11 +540,13 @@ function WorkflowExplorer({ describedBy }: { describedBy?: string }) {
         <dialog
           aria-labelledby={titleId}
           className={styles.workflowDialog}
+          data-closing={closing || undefined}
           onCancel={(event) => {
             event.preventDefault();
             closeDialog();
           }}
           onClose={() => {
+            setClosing(false);
             setActiveId(null);
             openerRef.current?.focus();
           }}
@@ -565,10 +598,12 @@ function MilestoneCard({
   title,
   detail,
   href,
+  variant,
 }: {
   title: string;
   detail: ReactNode;
   href?: string;
+  variant?: "yellow";
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLButtonElement>(null);
@@ -611,7 +646,13 @@ function MilestoneCard({
 
   return (
     <>
-      <div className={styles.milestoneCard}>
+      <div
+        className={
+          variant === "yellow"
+            ? `${styles.milestoneCard} ${styles.milestoneCardYellow}`
+            : styles.milestoneCard
+        }
+      >
         <button
           aria-haspopup="dialog"
           onClick={() => {
@@ -795,6 +836,7 @@ const milestones: Array<[string, string, ReactNode]> = [
         />
         <MilestoneCard
           title="Qingdao Academy Initial Ideas"
+          variant="yellow"
           detail={
             <>
               <p>
@@ -812,24 +854,12 @@ const milestones: Array<[string, string, ReactNode]> = [
           }
         />
       </div>
-      <svg
-        aria-hidden="true"
-        className={styles.choiceConnector}
-        preserveAspectRatio="none"
-        viewBox="0 0 600 80"
-      >
-        <path
-          className={styles.choiceLine}
-          d="M150 0C150 38 300 38 300 80"
-          vectorEffect="non-scaling-stroke"
-        />
-        <path
-          className={styles.choiceLine}
-          d="M450 0C450 38 300 38 300 80"
-          vectorEffect="non-scaling-stroke"
-        />
-        <circle className={styles.choiceNode} cx="300" cy="74" r="6" />
-      </svg>
+      <div aria-hidden="true" className={styles.choiceConnector}>
+        <span className={styles.choiceRail} />
+        <span className={styles.choiceRail} />
+        <span className={styles.choiceStem} />
+        <span className={styles.choiceNode} />
+      </div>
       <div className={styles.milestoneChoice}>
         <span>Our choice</span>
         <h6>An immersive Escape Room Activity</h6>

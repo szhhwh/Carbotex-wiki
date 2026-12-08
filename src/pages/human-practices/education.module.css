@@ -1705,13 +1705,12 @@
 .workflowRing {
   position: relative;
   width: min(100%, 42rem);
-  aspect-ratio: 1.12;
+  aspect-ratio: 1.3;
   margin-inline: auto;
   isolation: isolate;
 }
 
-.workflowRing::before,
-.workflowRing::after {
+.workflowRing::before {
   position: absolute;
   z-index: -1;
   border-radius: 50%;
@@ -1720,33 +1719,8 @@
 }
 
 .workflowRing::before {
-  inset: 7% 4%;
+  inset: 10% 6%;
   border: 1px dashed color-mix(in srgb, var(--education-green) 34%, transparent);
-}
-
-.workflowRing::after {
-  inset: 19% 15%;
-  background:
-    radial-gradient(
-      circle at 50% 0,
-      color-mix(in srgb, var(--education-yellow) 72%, transparent) 0 0.18rem,
-      transparent 0.22rem
-    ),
-    radial-gradient(
-      circle at 100% 50%,
-      color-mix(in srgb, var(--education-mint) 85%, transparent) 0 0.18rem,
-      transparent 0.22rem
-    ),
-    radial-gradient(
-      circle at 50% 100%,
-      color-mix(in srgb, var(--education-yellow) 72%, transparent) 0 0.18rem,
-      transparent 0.22rem
-    ),
-    radial-gradient(
-      circle at 0 50%,
-      color-mix(in srgb, var(--education-mint) 85%, transparent) 0 0.18rem,
-      transparent 0.22rem
-    );
 }
 
 .workflowOrbit {
@@ -1770,7 +1744,7 @@
   top: 50%;
   left: 50%;
   display: grid;
-  width: clamp(9rem, 29%, 13rem);
+  width: clamp(9rem, 34%, 14rem);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   place-items: center;
@@ -1799,7 +1773,7 @@
 .workflowCore strong {
   color: var(--education-navy);
   font-family: var(--hardware-display, Impact, "Arial Narrow", sans-serif);
-  font-size: clamp(1.1rem, 2.3vw, 1.7rem);
+  font-size: clamp(1.05rem, 2.1vw, 1.55rem);
   font-weight: 400;
   line-height: 1.08;
 }
@@ -1813,8 +1787,8 @@
   position: absolute;
   display: grid;
   z-index: 1;
-  width: 27%;
-  min-height: 5.15rem;
+  width: 30%;
+  min-height: 5.4rem;
   padding: 0.85rem 1.05rem;
   transform: translate(-50%, -50%);
   place-items: center;
@@ -1839,23 +1813,23 @@
 }
 
 .workflowNode:nth-child(2) {
-  top: 31%;
-  left: 87%;
+  top: 30%;
+  left: 85%;
 }
 
 .workflowNode:nth-child(3) {
-  top: 85%;
-  left: 75%;
+  top: 82%;
+  left: 71%;
 }
 
 .workflowNode:nth-child(4) {
-  top: 85%;
-  left: 25%;
+  top: 82%;
+  left: 29%;
 }
 
 .workflowNode:nth-child(5) {
-  top: 31%;
-  left: 13%;
+  top: 30%;
+  left: 15%;
 }
 
 .workflowNode:hover {
@@ -1887,6 +1861,15 @@
 .workflowDialog::backdrop {
   background: rgb(0 63 52 / 48%);
   animation: workflow-backdrop-in 220ms ease-out;
+}
+
+.workflowDialog[data-closing="true"] {
+  animation: workflow-dialog-out 180ms ease-in both;
+  pointer-events: none;
+}
+
+.workflowDialog[data-closing="true"]::backdrop {
+  animation: workflow-backdrop-out 180ms ease-in both;
 }
 
 .workflowDialogInner {
@@ -1992,6 +1975,19 @@
   }
 }
 
+@keyframes workflow-dialog-out {
+  to {
+    opacity: 0;
+    transform: translateY(0.4rem) scale(0.99);
+  }
+}
+
+@keyframes workflow-backdrop-out {
+  to {
+    opacity: 0;
+  }
+}
+
 .milestoneExplorer {
   display: block;
   margin-block: var(--article-space-feature);
@@ -2093,6 +2089,7 @@
 }
 
 .milestoneBody {
+  --milestone-gap: clamp(0.8rem, 1.4vw, 1.1rem);
   display: grid;
   gap: var(--article-space-block);
 }
@@ -2104,7 +2101,7 @@
 .milestoneCards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.8rem, 1.4vw, 1.1rem);
+  gap: var(--milestone-gap);
 }
 
 .milestoneCardsTwo {
@@ -2224,6 +2221,46 @@
 .milestoneCard > button:focus-visible {
   outline: 3px solid var(--education-green);
   outline-offset: -4px;
+}
+
+/* Format exploration: the two schools whose ideas fed the final choice. */
+.milestoneCardsTwo > .milestoneCard {
+  --school-accent: var(--education-green);
+  background: color-mix(
+    in srgb,
+    var(--education-card-mint) 62%,
+    var(--education-paper)
+  );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--school-accent) 24%, transparent),
+    inset 0.35rem 0 0 var(--school-accent);
+  transition: box-shadow 220ms ease;
+}
+
+.milestoneCardsTwo > .milestoneCardYellow {
+  --school-accent: var(--education-yellow);
+  background: color-mix(
+    in srgb,
+    var(--education-pale-yellow) 82%,
+    var(--education-paper)
+  );
+}
+
+.milestoneCardsTwo .milestoneCard > button svg {
+  box-sizing: border-box;
+  width: 2.15rem;
+  height: 2.15rem;
+  padding: 0.5rem;
+  border-radius: 50%;
+  background: var(--hardware-white, #fff);
+  color: var(--education-green);
+  transition:
+    transform 220ms ease,
+    background-color 220ms ease;
+}
+
+.milestoneCardsTwo .milestoneCard > button:hover svg {
+  background: var(--education-card-mint);
 }
 
 .milestoneDialog {
@@ -2429,48 +2466,87 @@
   );
 }
 
+/* One rail leaves each card, the pair merges at the centre, and the stem
+   lands on the top edge of the "Our choice" panel. */
 .pageShell .milestoneBody > .choiceConnector {
-  display: block;
-  width: 100%;
-  height: calc(3.8rem + 2 * var(--article-space-block));
+  --choice-line: 3px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  column-gap: var(--milestone-gap);
+  height: 4.4rem;
   margin-block: calc(-1 * var(--article-space-block));
-  overflow: visible;
-  opacity: 0.9;
+  pointer-events: none;
 }
 
-.choiceLine {
-  fill: none;
-  stroke: var(--education-green);
-  stroke-dasharray: 360;
-  stroke-dashoffset: 360;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 3;
-  animation: draw-choice-line 650ms ease forwards;
+.choiceRail {
+  position: relative;
 }
 
-.choiceLine:nth-of-type(2) {
+.choiceRail::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 50%;
+  border: 0 solid var(--education-green);
+  border-block-end-width: var(--choice-line);
+  clip-path: inset(0 0 100% 0);
+  animation: reveal-choice-line 520ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+}
+
+.choiceRail:nth-child(1)::before {
+  right: calc(-1 * var(--milestone-gap) / 2);
+  left: 50%;
+  border-inline-start-width: var(--choice-line);
+  border-end-start-radius: 0.9rem;
+}
+
+.choiceRail:nth-child(2)::before {
+  right: 50%;
+  left: calc(-1 * var(--milestone-gap) / 2);
+  border-inline-end-width: var(--choice-line);
+  border-end-end-radius: 0.9rem;
   animation-delay: 90ms;
 }
 
-.choiceNode {
-  fill: var(--education-green);
-  opacity: 0;
-  transform: scale(0.3);
-  transform-origin: 300px 74px;
-  animation: pop-choice-node 300ms ease 620ms forwards;
+.choiceStem {
+  position: absolute;
+  top: calc(50% - var(--choice-line));
+  bottom: 0;
+  left: 50%;
+  width: var(--choice-line);
+  background: var(--education-green);
+  clip-path: inset(0 0 100% 0);
+  transform: translateX(-50%);
+  animation: reveal-choice-line 420ms cubic-bezier(0.2, 0.75, 0.25, 1) 380ms
+    forwards;
 }
 
-@keyframes draw-choice-line {
+.choiceNode {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 1rem;
+  height: 1rem;
+  border: 0.2rem solid var(--education-paper);
+  border-radius: 50%;
+  background: var(--education-green);
+  opacity: 0;
+  transform: translate(-50%, 50%) scale(0.4);
+  animation: pop-choice-node 280ms ease 640ms forwards;
+}
+
+@keyframes reveal-choice-line {
   to {
-    stroke-dashoffset: 0;
+    clip-path: inset(0);
   }
 }
 
 @keyframes pop-choice-node {
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: translate(-50%, 50%) scale(1);
   }
 }
 
@@ -2570,7 +2646,7 @@
   gap: 0.45rem;
   margin-block: 0 var(--article-space-topic);
   padding-block: 0.9rem;
-  border-block: 1px solid
+  border-block-start: 1px solid
     color-mix(in srgb, var(--education-ink) 18%, transparent);
 }
 
@@ -2706,6 +2782,10 @@
     color-mix(in srgb, var(--education-ink) 18%, transparent);
   border-radius: 0;
   background: transparent;
+}
+
+.iterationColumns article:first-child {
+  border-block-start: 0;
 }
 
 .iterationColumns article:nth-child(2) {
@@ -2855,6 +2935,15 @@
   .retainedGrid,
   .iterationColumns {
     grid-template-columns: 1fr;
+  }
+
+  /* Stacked cards: one stem carries both ideas down to the choice. */
+  .choiceRail {
+    display: none;
+  }
+
+  .choiceStem {
+    top: 0;
   }
 }
 
@@ -3091,7 +3180,7 @@
 
   .workflowRing {
     width: min(100%, 30rem);
-    aspect-ratio: 1.08;
+    aspect-ratio: 1.16;
   }
 
   .workflowOrbit {
@@ -3100,7 +3189,7 @@
   }
 
   .workflowCore {
-    width: 30%;
+    width: 38%;
     gap: 0.35rem;
   }
 
@@ -3110,7 +3199,7 @@
   }
 
   .workflowCore strong {
-    font-size: clamp(0.9rem, 4vw, 1.25rem);
+    font-size: clamp(0.85rem, 3.6vw, 1.15rem);
   }
 
   .workflowNode {
@@ -3123,22 +3212,22 @@
   }
 
   .workflowNode:nth-child(2) {
-    top: 31%;
+    top: 30%;
     left: 86%;
   }
 
   .workflowNode:nth-child(3) {
-    top: 85%;
-    left: 75%;
+    top: 84%;
+    left: 73%;
   }
 
   .workflowNode:nth-child(4) {
-    top: 85%;
-    left: 25%;
+    top: 84%;
+    left: 27%;
   }
 
   .workflowNode:nth-child(5) {
-    top: 31%;
+    top: 30%;
     left: 14%;
   }
 
@@ -3258,18 +3347,20 @@
     animation-iteration-count: 1 !important;
   }
 
-  .choiceLine,
+  .choiceRail::before,
+  .choiceStem,
   .choiceNode {
     animation: none !important;
   }
 
-  .choiceLine {
-    stroke-dashoffset: 0;
+  .choiceRail::before,
+  .choiceStem {
+    clip-path: none;
   }
 
   .choiceNode {
     opacity: 1;
-    transform: scale(1);
+    transform: translate(-50%, 50%) scale(1);
   }
 
   .milestoneDialog::backdrop {
