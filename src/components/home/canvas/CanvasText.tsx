@@ -1,4 +1,4 @@
-import { forwardRef, useRef, type CSSProperties } from "react";
+import { forwardRef, useRef, type CSSProperties, type ReactNode } from "react";
 import clsx from "clsx";
 import { Layer } from "./art";
 import { ramp, useCanvasProgress } from "./director";
@@ -11,13 +11,15 @@ interface Props {
   as?: "h2" | "p";
   /** Fade with the scroll position (default) or leave to the owner. */
   scrollFade?: boolean;
+  /** Artboard-pt shapes drawn behind the text, fading with it. */
+  backdrop?: ReactNode;
   className?: string;
   style?: CSSProperties;
 }
 
 /** One text block of the canvas, set as SVG text on artboard baselines. */
 export const CanvasText = forwardRef<SVGSVGElement, Props>(function CanvasText(
-  { block, as = "p", scrollFade = true, className, style },
+  { block, as = "p", scrollFade = true, backdrop, className, style },
   forwarded,
 ) {
   const local = useRef<SVGSVGElement | null>(null);
@@ -65,6 +67,7 @@ export const CanvasText = forwardRef<SVGSVGElement, Props>(function CanvasText(
       className={clsx(s.text, className)}
       style={style}
     >
+      {backdrop}
       <text
         role={as === "h2" ? "heading" : undefined}
         aria-level={as === "h2" ? 2 : undefined}

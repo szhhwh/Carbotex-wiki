@@ -44,6 +44,20 @@ function polygon(shape: Shape, r: number) {
   }).join(" ");
 }
 
+function WonderPill() {
+  const [x, y, width, height] = P3_WONDER_PILL;
+  return (
+    <rect
+      x={x}
+      y={y}
+      width={width}
+      height={height}
+      rx={height / 2}
+      fill="rgb(234 206 162 / 40%)"
+    />
+  );
+}
+
 /** P3 — the straw's adhesive potential; the yeast wonders, then gets an idea. */
 export function PageThree() {
   const id = useId().replace(/:/g, "");
@@ -51,7 +65,6 @@ export function PageThree() {
   const ip = useRef<HTMLImageElement>(null);
   const question = useRef<SVGSVGElement>(null);
   const bulb = useRef<HTMLDivElement>(null);
-  const pill = useRef<HTMLDivElement>(null);
   const root = useCanvasIdle(2700, 3360);
 
   useCanvasProgress(
@@ -81,14 +94,12 @@ export function PageThree() {
         frame.reduced ? 1 : ramp(mid, 2700, 2930),
         ramp(mid, 2860, 2990) * (1 - idea),
         idea,
-        frame.reduced ? 1 : ramp(mid, 2760, 2900),
       ];
     },
-    ([arrive, ask, idea, note]) => {
+    ([arrive, ask, idea]) => {
       ip.current?.style.setProperty("--in", arrive.toFixed(4));
       question.current?.style.setProperty("--k", ask.toFixed(4));
       bulb.current?.style.setProperty("--k", idea.toFixed(4));
-      pill.current?.style.setProperty("--k", note.toFixed(4));
     },
   );
 
@@ -182,11 +193,10 @@ export function PageThree() {
         </Layer>
         <Art k="p3/bulb" className={s.bulbArt} />
       </div>
+      {/* The three blocks share one scroll-entrance rule, so they appear in
+          reading order: literature, the wonder pill, then the question. */}
       <CanvasText block={P3_LITERATURE} />
-      <div ref={pill} className={s.pill}>
-        <Frame box={P3_WONDER_PILL} className={s.pillBox} />
-        <CanvasText block={P3_WONDER} scrollFade={false} />
-      </div>
+      <CanvasText block={P3_WONDER} backdrop={<WonderPill />} />
       <CanvasText block={P3_QUESTION} />
     </div>
   );

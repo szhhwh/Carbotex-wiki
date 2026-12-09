@@ -31,10 +31,9 @@
   animation: wiggle 2.6s ease-in-out infinite;
   transform-origin: 20px 70px;
   transform-box: view-box;
-} /* Positioned wrappers spanning the canvas, so children keep artboard
+} /* Positioned wrapper spanning the canvas, so children keep artboard
    coordinates while the wrapper fades as a whole. */
-.bulb,
-.pill {
+.bulb {
   --k: 0;
   position: absolute;
   inset: 0;
@@ -50,13 +49,6 @@
   overflow: visible;
   scale: calc(0.4 + 0.8 * var(--k));
   animation: glow 1.8s ease-in-out infinite;
-}
-.pill {
-  translate: calc((1 - var(--k)) * -40 * var(--u)) 0;
-}
-.pillBox {
-  border-radius: calc(33.4 * var(--u));
-  background: rgb(234 206 162 / 40%);
 }
 @keyframes bob {
   0%,
