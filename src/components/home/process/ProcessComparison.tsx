@@ -234,6 +234,7 @@ export function ProcessComparison() {
         root.querySelector(selector) as HTMLElement;
       const all = (selector: string) =>
         Array.from(root.querySelectorAll<HTMLElement>(selector));
+      const intro = q("[data-intro]");
       const slots = all("[data-card-slot]");
       const shapes = all("[data-art='float']");
       const arrowStroke = q("[data-card='higher'] [data-reveal-stroke]");
@@ -248,6 +249,7 @@ export function ProcessComparison() {
       const greener = q("[data-card='greener']");
       const safer = q("[data-card='safer']");
 
+      gsap.set(intro, { autoAlpha: 0, y: 30 });
       gsap.set(slots, { autoAlpha: 0, y: 20 });
       gsap.set(shapes, { autoAlpha: 0, yPercent: 14, scale: 0.78 });
       gsap.set(cycle, { autoAlpha: 0, rotation: -42, scale: 0.86 });
@@ -308,6 +310,14 @@ export function ProcessComparison() {
       let higherVisible = false;
       let greenerVisible = false;
       let saferVisible = false;
+
+      gsap.to(intro, {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.6,
+        ease: "power2.out",
+        scrollTrigger: { trigger: intro, start: "top 85%", once: true },
+      });
 
       gsap
         .timeline({
@@ -523,7 +533,7 @@ export function ProcessComparison() {
           alt=""
           draggable={false}
         />
-        <p className={styles.intro}>
+        <p className={styles.intro} data-intro="">
           Compared with other straw-based biomanufacturing routes and chemical
           manufacturing:
         </p>
