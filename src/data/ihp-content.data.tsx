@@ -2022,9 +2022,9 @@ This pathway suggested that strengthening PYC-related precursor supply might sup
                         content: (
                           <IhpRichText>{`Inspired by this exchange, our **Model team** further investigated A08 metabolism through genome-scale metabolic modeling. Starting from the A08 genomic sequence, the team reconstructed a genome-scale metabolic model (GEM), incorporating enzyme annotation, subcellular localization, and metabolic network analysis.
 
-Using flux-based approaches, including FBA/pFBA, FSEOF, and gene-family knockout simulations, the team identified **PYC as a promising engineering target** associated with malate precursor supply. These computational findings complemented Prof. Liu's suggestions and strengthened our rationale for investigating PYC in the Wet Lab.
+Using flux-based approaches, including FBA/pFBA, FSEOF, and gene-family knockout simulations, the team identified **PYC as the leading candidate** associated with malate precursor supply. These retrospective computational findings complemented Prof. Liu's suggestions and provided genome-scale support for the PYC direction the Wet Lab had already chosen to investigate.
 
-Together, the expert feedback, pathway analysis, and modeling work helped us develop a more systematic approach to metabolic engineering. We therefore investigated PYC genes from four candidate sources, including endogenous A08 PYC, to explore their potential effects on PMA production.`}</IhpRichText>
+Building on the expert feedback and pathway analysis, the Wet Lab investigated PYC genes from four candidate sources, including endogenous A08 PYC, to evaluate their potential effects on PMA production.`}</IhpRichText>
                         ),
                       },
                       {

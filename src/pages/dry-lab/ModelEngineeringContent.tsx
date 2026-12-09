@@ -17,7 +17,6 @@ export const modelEngineeringReferenceOrder = [
   "zhang2024yeast9",
   "qi2021pmla",
   "qi2022highmwpolymalate",
-  "wang2020pmla",
   "annevo2026",
   "gabriel2024tiberius",
   "stiehler2020helixer",
@@ -60,14 +59,14 @@ const modelCycleSummaries: CycleSummaryItem[] = [
     title: "Localization-Calibrated GEM",
     focus: "Correct cross-species template compartment transfer",
     achievement:
-      "Established a two-channel reconstruction and proteome-wide localization calibration workflow for the unannotated fungus A08, eliminating the 1.29 mmol·gDW⁻¹·h⁻¹ pathway detour caused by inherited yeast organelle labels and raising theoretical PMA flux from 1.430 to 1.500 mmol·gDW⁻¹·h⁻¹.",
+      "Established a two-channel reconstruction and proteome-wide localization calibration workflow for the unannotated fungus A08, lowering the 1.29 mmol·gDW⁻¹·h⁻¹ pathway detour caused by inherited yeast organelle labels below 0.01 mmol·gDW⁻¹·h⁻¹ and raising maximum theoretical PMA flux from 1.430 to 1.500 mmol·gDW⁻¹·h⁻¹.",
   },
   {
     id: "dbtl-en-c2",
     title: "Orthogonal Group Screening",
-    focus: "Overcome paralog masking in a duplicated genome",
+    focus: "Overcome paralog masking in a paralog-rich genome",
     achievement:
-      "Shifted target screening from individual genes to homologous isozyme groups and intersected FSEOF overexpression push with joint group-knockout essentiality — filtering out bypassable cyMDH (−4.7% loss) and isolating cytosolic PYC (Rank 4 FSEOF, Rank 1 group KO at −58.6% loss) to provide genome-scale mechanistic support for our PYC overexpression engineering.",
+      "We screened homologous groups using FSEOF and simulated joint knockouts. Deleting the PYC group caused the largest loss of maximum PMA flux, supporting our choice of PYC for overexpression.",
   },
   {
     id: "dbtl-en-c3",
@@ -115,9 +114,10 @@ export const modelEngineeringSections: ArticleSection[] = [
           core={
             <>
               Localization-calibrated genome-scale metabolic modeling (GEM) and
-              isozyme-group orthogonal screening for A08, a service-guardrailed
-              and plugin-extensible experimental workbench (WetFlow), and
-              orientation-resolved all-atom molecular dynamics (MD).
+              homologous-group orthogonal screening for A08, a
+              service-guardrailed and plugin-extensible experimental workbench
+              (WetFlow), and orientation-resolved all-atom molecular dynamics
+              (MD).
             </>
           }
           goal={
@@ -178,10 +178,8 @@ export const modelEngineeringSections: ArticleSection[] = [
                   subcellular localizations. Because <em>Aureobasidium</em>{" "}
                   synthesizes PMA via a cytosolic reductive pathway from
                   pyruvate through oxaloacetate to L-malate{" "}
-                  <Cite
-                    k={["qi2021pmla", "qi2022highmwpolymalate", "wang2020pmla"]}
-                  />
-                  , we designed a reconstruction methodology combining de novo
+                  <Cite k={["qi2021pmla", "qi2022highmwpolymalate"]} />, we
+                  designed a reconstruction methodology combining de novo
                   deep-learning gene prediction, dual-channel reaction assembly,
                   and proteome-wide subcellular localization calibration (Img.1)
                   so that compartment topology is governed by A08&apos;s own
@@ -225,8 +223,9 @@ export const modelEngineeringSections: ArticleSection[] = [
                         Benchmarking ab initio predictors across reference
                         fungal genomes established ANNEVO{" "}
                         <Cite k="annevo2026" /> as matching Tiberius{" "}
-                        <Cite k="gabriel2024tiberius" /> in accuracy at nearly
-                        10-fold higher speed while outperforming Helixer{" "}
+                        <Cite k="gabriel2024tiberius" /> in accuracy at
+                        substantially shorter runtime while outperforming
+                        Helixer{" "}
                         <Cite k={["stiehler2020helixer", "holst2025helixer"]} />
                         , predicting 20,089 A08 proteins (99.82% completeness
                         against OrthoDB v10 Dothideomycetes benchmarks{" "}
@@ -280,13 +279,15 @@ export const modelEngineeringSections: ArticleSection[] = [
                         Proteome-wide localization calibration &amp; curation
                       </strong>
                       <p>
-                        We audited N-terminal targeting peptides and subcellular
-                        localization across the entire A08 proteome using
-                        DeepLoc 2.1 <Cite k="odum2024deeploc21" /> and TargetP
-                        2.0 <Cite k="almagro2019targetp2" /> to re-anchor 15
-                        central-carbon and dicarboxylate reactions, followed by
-                        homology rescue <Cite k="camacho2009blast" /> and
-                        minimal-medium gap-filling.
+                        We predicted subcellular localization across the A08
+                        proteome with DeepLoc 2.1 <Cite k="odum2024deeploc21" />{" "}
+                        and cross-checked N-terminal targeting peptides with
+                        TargetP 2.0 <Cite k="almagro2019targetp2" />, adding 15
+                        DeepLoc-supported target-compartment reaction copies
+                        across five compartments while retaining original
+                        gene-reaction associations, followed by homology rescue{" "}
+                        <Cite k="camacho2009blast" /> and minimal-medium
+                        gap-filling.
                       </p>
                     </div>
                   </li>
@@ -339,23 +340,29 @@ export const modelEngineeringSections: ArticleSection[] = [
                         Localization calibration restored native cytosolic flux
                       </strong>
                       <p>
-                        Dual-tool localization supported that A08 cyMDH paralogs
-                        lack mitochondrial transit peptides and reside in the
-                        cytosol. Re-anchoring the 15 calibrated reactions
-                        eliminated the{" "}
+                        Dual-tool localization predictions indicated that A08
+                        cyMDH paralogs lack mitochondrial transit peptides and
+                        reside in the cytosol. Adding the 15 DeepLoc-supported
+                        reaction copies introduced cytosolic cyMDH, lowered the{" "}
                         <MathInline
                           tex={String.raw`1.29\text{ mmol}\cdot\text{gDW}^{-1}\cdot\text{h}^{-1}`}
                         />{" "}
-                        detour, restored direct cytosolic oxaloacetate
-                        reduction, and raised theoretical PMA flux from{" "}
-                        <MathInline tex={String.raw`1.430`} /> to{" "}
+                        detour below{" "}
+                        <MathInline
+                          tex={String.raw`0.01\text{ mmol}\cdot\text{gDW}^{-1}\cdot\text{h}^{-1}`}
+                        />
+                        , and restored direct cytosolic oxaloacetate reduction,
+                        with maximum theoretical PMA flux reaching{" "}
                         <MathInline
                           tex={String.raw`1.500\text{ mmol}\cdot\text{gDW}^{-1}\cdot\text{h}^{-1}`}
                         />{" "}
-                        (Img.2, right), and was evaluated with MEMOTE (59.7%
-                        weighted score) <Cite k="Lieven2020MEMOTE" /> and{" "}
-                        <em>S. pombe</em> knockout viability labels (77.1%
-                        accuracy, 87.6% viable specificity){" "}
+                        in the finalized model versus{" "}
+                        <MathInline tex={String.raw`1.430`} /> in the
+                        uncalibrated draft (Img.2, right). The finalized A08 GEM
+                        scored 59.7% on MEMOTE <Cite k="Lieven2020MEMOTE" />.
+                        Separately, the reconstruction workflow achieved 77.1%
+                        accuracy and 87.6% specificity for viable deletions on
+                        the <em>S. pombe</em> benchmark{" "}
                         <Cite k="Kim2010Spombe" />.
                       </p>
                     </div>
@@ -390,8 +397,8 @@ export const modelEngineeringSections: ArticleSection[] = [
                   catalytic function but must never blindly transfer template
                   organelle labels without proteome-wide localization auditing.
                   However, retaining all multi-copy homologs from A08&apos;s
-                  duplicated genome meant that paralogous isozymes compensated
-                  for one another during single-gene deletions — rendering
+                  paralog-rich genome meant that paralogous isozymes compensated
+                  for one another during single-gene deletions, rendering
                   standard single-gene knockout screens blind to rate-limiting
                   steps and motivating Cycle 2.
                 </p>
@@ -404,7 +411,8 @@ export const modelEngineeringSections: ArticleSection[] = [
             Proteome-wide localization calibration resolved the template
             compartment artifact, but multi-copy isozyme redundancy still masked
             single-gene knockouts across the network. Overcoming paralog backup
-            to find the true PMA bottleneck became the priority for Cycle 2.
+            to prioritize targets for PMA overexpression became the priority for
+            Cycle 2.
           </>
         }
       />
@@ -413,11 +421,11 @@ export const modelEngineeringSections: ArticleSection[] = [
   {
     id: "dbtl-en-c2",
     title:
-      "Cycle 2: Pinpointing the Rate-Limiting Genetic Target in a Redundant Metabolic Network",
+      "Cycle 2: Prioritizing a PMA Overexpression Target in a Redundant Metabolic Network",
     content: (
       <DbtlCycle
         number={2}
-        title="Pinpointing the Rate-Limiting Genetic Target in a Redundant Metabolic Network"
+        title="Prioritizing a PMA Overexpression Target in a Redundant Metabolic Network"
         focus="Isozyme-group orthogonal screening (FSEOF push × joint group-knockout essentiality) to overcome paralog compensation and bypass routes"
         phases={[
           {
@@ -425,20 +433,20 @@ export const modelEngineeringSections: ArticleSection[] = [
             content: (
               <>
                 <p>
-                  In a duplicated fungal genome{" "}
+                  In a paralog-rich fungal genome{" "}
                   <Cite k="qi2022highmwpolymalate" />, conventional
                   single-metric target screens fail from two opposite
                   directions: single-gene knockouts yield false negatives
                   because unmutated paralogs buffer flux, whereas FSEOF
-                  overexpression scanning <Cite k="choi2010fseof" /> yields
-                  false positives by ranking terminal reactions high even when
-                  alternative cross-compartment routes can bypass them. To
-                  overcome both failure modes, we elevated the unit of screening
-                  from individual genes to{" "}
-                  <strong>homologous isozyme groups</strong> and intersected two
-                  orthogonal criteria: FSEOF overexpression sensitivity (
+                  overexpression scanning <Cite k="choi2010fseof" /> can rank a
+                  reaction highly even when deleting the corresponding gene
+                  group has little effect on maximum PMA flux. To overcome both
+                  failure modes, we elevated the unit of screening from
+                  individual genes to <strong>homologous gene groups</strong>{" "}
+                  and intersected two orthogonal criteria: FSEOF overexpression
+                  sensitivity (
                   <MathInline tex={String.raw`\beta_f`} />, measuring{" "}
-                  <em>flux push</em>) and joint isozyme-group knockout loss (
+                  <em>flux push</em>) and joint homologous-group knockout loss (
                   <MathInline tex={String.raw`\Delta Y_f`} />, measuring{" "}
                   <em>topological irreplaceability</em>).
                 </p>
@@ -459,13 +467,14 @@ export const modelEngineeringSections: ArticleSection[] = [
                       <Check size={13} aria-hidden="true" />
                     </span>
                     <div>
-                      <strong>Homologous isozyme-group consolidation</strong>
+                      <strong>Homologous group consolidation</strong>
                       <p>
                         All-vs-all sequence clustering{" "}
                         <Cite k={["buchfink2021diamond", "Tian2003Enzyme"]} />{" "}
                         grouped multi-copy paralogs across the A08 proteome and
-                        filtered out growth-essential and transport reactions to
-                        define 1,102 non-essential candidate enzyme groups.
+                        excluded growth-essential and non-substrate/product
+                        transport clusters to define 1,102 candidate homologous
+                        groups.
                       </p>
                     </div>
                   </li>
@@ -500,7 +509,7 @@ export const modelEngineeringSections: ArticleSection[] = [
             content: (
               <>
                 <p>
-                  Evaluating all 1,102 candidate enzyme groups across both
+                  Evaluating all 1,102 candidate homologous groups across both
                   dimensions resolved four distinct metabolic control regimes
                   matching the scatter classification and exposed the limitation
                   of single-metric ranking (Tab.1; Img.3):
@@ -509,13 +518,13 @@ export const modelEngineeringSections: ArticleSection[] = [
                   <div
                     className={tableStyles.tableScroller}
                     role="region"
-                    aria-label="Four metabolic control regimes resolved by dual-metric screening across 1,102 candidate isozyme groups."
+                    aria-label="Four metabolic control regimes resolved by dual-metric screening across 1,102 candidate homologous groups."
                     tabIndex={0}
                   >
                     <table>
                       <thead>
                         <tr>
-                          <th scope="col">Candidate Enzyme Group</th>
+                          <th scope="col">Candidate Homologous Group</th>
                           <th scope="col">
                             FSEOF Slope <MathInline tex={String.raw`\beta_f`} />
                           </th>
@@ -536,8 +545,8 @@ export const modelEngineeringSections: ArticleSection[] = [
                           <td>1.013 (Rank 1)</td>
                           <td>−4.7% (Rank 10)</td>
                           <td>
-                            Terminal reduction step; bypassed by
-                            cross-compartment malate routes upon deletion
+                            Terminal oxaloacetate reduction step. Group deletion
+                            caused only a small loss of maximum PMA flux.
                           </td>
                         </tr>
                         <tr>
@@ -580,8 +589,8 @@ export const modelEngineeringSections: ArticleSection[] = [
                           </td>
                           <td>
                             <strong>
-                              Primary C3→C4 anaplerotic bottleneck; sole group
-                              in the dual-optimal quadrant
+                              Anaplerotic carboxylation of pyruvate. Only group
+                              in the shaded priority zone of Img.3.
                             </strong>
                           </td>
                         </tr>
@@ -590,13 +599,13 @@ export const modelEngineeringSections: ArticleSection[] = [
                   </div>
                   <Caption prefix="Tab.1">
                     Four metabolic control regimes resolved by dual-metric
-                    screening across 1,102 candidate isozyme groups.
+                    screening across 1,102 candidate homologous groups.
                   </Caption>
                 </figure>
                 <div className={sectionStyles.phaseMedia}>
                   <Figure
                     src="https://static.igem.wiki/teams/6147/wiki/model/04-candidate-family-funnel-and-pyc-dual-rankings.svg"
-                    alt="Two-dimensional target prioritization across candidate isozyme groups"
+                    alt="Two-dimensional target prioritization across candidate homologous groups"
                     intrinsicWidth={2923}
                     intrinsicHeight={1832}
                     captionPrefix="Img.3"
@@ -604,7 +613,7 @@ export const modelEngineeringSections: ArticleSection[] = [
                       <>
                         {" "}
                         FSEOF overexpression slope versus joint-knockout PMA
-                        flux loss across 1,102 candidate enzyme groups{" "}
+                        flux loss across 1,102 candidate homologous groups{" "}
                       </>
                     }
                   />
@@ -617,16 +626,14 @@ export const modelEngineeringSections: ArticleSection[] = [
             content: (
               <>
                 <p>
-                  Cycle 2 demonstrated why metabolic target discovery in
-                  duplicated eukaryotic genomes requires intersecting
-                  group-level overexpression push with joint knockout
-                  essentiality: FSEOF alone would have misdirected wet-lab
-                  cloning toward cyMDH, whose deletion is buffered by
-                  cross-compartment bypasses. Isolating cytosolic PYC as the
-                  sole target in the dual-optimal quadrant provided genome-scale
-                  mechanistic support for our team&apos;s ongoing PYC
-                  overexpression engineering and defined enzyme-constrained
-                  modeling as our next refinement step.
+                  Cycle 2 showed why target prioritization in paralog-rich
+                  eukaryotic genomes requires combining group-level FSEOF scores
+                  with joint-knockout impact. FSEOF alone favored cyMDH, yet
+                  deleting its group had little effect on maximum PMA flux.
+                  Combining both measures placed cytosolic PYC alone in the
+                  priority zone and retrospectively supported our earlier choice
+                  to test PYC overexpression. Enzyme-constrained modeling is a
+                  natural next refinement.
                 </p>
               </>
             ),
@@ -634,11 +641,10 @@ export const modelEngineeringSections: ArticleSection[] = [
         ]}
         insight={
           <>
-            Combining FSEOF sensitivity with joint isozyme-group knockout
-            bypassed paralog masking and supported cytosolic PYC as the primary
-            anaplerotic target. In parallel, as wet-lab fermentation and
-            adhesive experiments scaled up, preventing cross-project protocol
-            and data errors motivated the WetFlow workbench in Cycle 3.
+            The combined screen prioritized cytosolic PYC for PMA
+            overexpression. In parallel, as wet-lab fermentation and adhesive
+            experiments scaled up, preventing cross-project protocol and data
+            errors motivated the WetFlow workbench in Cycle 3.
           </>
         }
       />
@@ -1484,21 +1490,20 @@ export const modelEngineeringSections: ArticleSection[] = [
               <p>
                 Established a two-channel reconstruction and proteome-wide
                 localization calibration workflow for the unannotated fungus
-                A08, eliminating the 1.29 mmol·gDW⁻¹·h⁻¹ pathway detour caused
-                by inherited yeast organelle labels and raising theoretical PMA
-                flux from 1.430 to 1.500 mmol·gDW⁻¹·h⁻¹.
+                A08, lowering the 1.29 mmol·gDW⁻¹·h⁻¹ pathway detour caused by
+                inherited yeast organelle labels below 0.01 mmol·gDW⁻¹·h⁻¹ and
+                raising maximum theoretical PMA flux from 1.430 to 1.500
+                mmol·gDW⁻¹·h⁻¹.
               </p>
             </li>
             <li>
-              <span>Overcome paralog masking in a duplicated genome</span>
+              <span>Overcome paralog masking in a paralog-rich genome</span>
               <h4>Cycle 2: Orthogonal Group Screening</h4>
               <p>
-                Shifted target screening from individual genes to homologous
-                isozyme groups and intersected FSEOF overexpression push with
-                joint group-knockout essentiality — filtering out bypassable
-                cyMDH (−4.7% loss) and isolating cytosolic PYC (Rank 4 FSEOF,
-                Rank 1 group KO at −58.6% loss) to support our PYC
-                overexpression engineering.
+                We screened homologous groups using FSEOF and simulated joint
+                knockouts. Deleting the PYC group caused the largest loss of
+                maximum PMA flux, supporting our choice of PYC for
+                overexpression.
               </p>
             </li>
             <li>

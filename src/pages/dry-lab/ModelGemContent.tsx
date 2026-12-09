@@ -61,7 +61,7 @@ export const sections: ArticleSection[] = [
         </p>
         <p>
           However, A08 is a non-model industrial fungus that entered our project
-          with only a raw genome assembly—lacking a curated reference
+          with only a raw genome assembly. It lacked a curated reference
           annotation, strain-specific transcriptomic data, or a pre-existing
           genome-scale metabolic model (GEM). To resolve intracellular carbon
           bottlenecks governing PMA biosynthesis at the genome scale and
@@ -90,14 +90,12 @@ export const sections: ArticleSection[] = [
               Part II · Dual-Dimensional Target Prioritization for PMA
               Overproduction
             </strong>
-            : Addressing paralog compensation arising from full retention of
-            multi-copy homologous genes during network reconstruction, we
-            combined sequence-homolog family clustering and single-gene growth
-            essentiality filtering with Flux Scanning based on Enforced
-            Objective Flux (FSEOF) and homologous-group joint knockout
-            simulations across 1,102 non-essential in-scope candidate enzyme
-            groups to evaluate and support the primary non-compensable metabolic
-            bottleneck for wet-lab overexpression.
+            : To account for compensation between paralogs, we clustered
+            homologous proteins and excluded groups containing a gene essential
+            for growth in the model. We then combined Flux Scanning based on
+            Enforced Objective Flux (FSEOF) with simulated homologous-group
+            knockouts across 1,102 candidate homologous groups to prioritize
+            targets for wet-lab overexpression.
           </li>
         </ul>
         <Figure
@@ -142,23 +140,25 @@ export const sections: ArticleSection[] = [
             </p>
             <ul>
               <li>
-                <strong>L1 Locus F1</strong>: Fraction of coding gene loci
-                detected at the correct chromosomal strand and overlapping
-                coordinates;
+                <strong>L1 Locus F1</strong>: Harmonic mean of locus precision
+                and recall for coding gene loci detected on the correct
+                chromosomal strand with overlapping coordinates;
               </li>
               <li>
-                <strong>L2 Exon Boundary F1</strong>: Fraction of individual
-                coding exons with exact 5' and 3' boundary coordinate matches;
+                <strong>L2 Exon Boundary F1</strong>: Harmonic mean of precision
+                and recall for coding exons with exact 5' and 3' boundary
+                coordinate matches;
               </li>
               <li>
-                <strong>L3 Near-Exact Protein F1</strong>: Fraction of predicted
-                proteins achieving <MathInline tex={String.raw`\ge 95\%`} />{" "}
-                full-length normalized edit similarity to the reference protein;
+                <strong>L3 Near-Exact Protein F1</strong>: Harmonic mean of
+                precision and recall for predicted proteins achieving{" "}
+                <MathInline tex={String.raw`\ge 95\%`} /> full-length normalized
+                edit similarity to the reference protein;
               </li>
               <li>
-                <strong>L4 Exact Protein F1</strong>: Fraction of predicted
-                proteins with 100% identical full-length amino-acid sequences to
-                the reference protein;
+                <strong>L4 Exact Protein F1</strong>: Harmonic mean of precision
+                and recall for predicted proteins with 100% identical
+                full-length amino-acid sequences to the reference protein;
               </li>
               <li>
                 <strong>BUSCO Completeness</strong>: Complete detection rate
@@ -277,9 +277,10 @@ export const sections: ArticleSection[] = [
                           <strong>L2 Exon Boundary</strong>
                         </td>
                         <td>
-                          Evaluated via <code>gffcompare</code> as the fraction
-                          of single coding exons with exact start and end
-                          coordinates
+                          Evaluated via <code>gffcompare</code>; exact start and
+                          end coordinate match for single coding exons, reported
+                          as per-species{" "}
+                          <MathInline tex={String.raw`\text{F1} = 2PR/(P+R)`} />
                         </td>
                         <td>13-species RefSeq coding exon set</td>
                       </tr>
@@ -330,10 +331,10 @@ export const sections: ArticleSection[] = [
 
             <p>
               As shown in Table 1 and Figure 2, Tiberius and ANNEVO tied in the
-              top accuracy tier across all five metrics—differing by less than
-              0.5 percentage points in 13-species arithmetic
-              macro-averages—while consistently outperforming Helixer. Across
-              the four structural tiers, macro-average F1 rose from{" "}
+              top accuracy tier across all five metrics, differing by less than
+              0.5 percentage points in 13-species arithmetic macro-averages,
+              while consistently outperforming Helixer. Across the four
+              structural tiers, macro-average F1 rose from{" "}
               <MathInline tex={String.raw`\sim 57\%`} /> at L4 to{" "}
               <MathInline tex={String.raw`\sim 66\%`} /> at L3,{" "}
               <MathInline tex={String.raw`\sim 74\%`} /> at L2, and{" "}
@@ -751,18 +752,19 @@ export const sections: ArticleSection[] = [
                 <>
                   {" "}
                   Species-by-species F1 comparison across 13 reference fungi at
-                  L1 locus, L2 exon, L3 near-exact protein, and L4 exact protein
-                  tiers
+                  L1 locus, L2 exon, L3 near-exact protein (labeled{" "}
+                  <MathInline tex={String.raw`\ge 95\%`} /> identity in the
+                  figure, defined by full-length normalized edit similarity),
+                  and L4 exact protein tiers
                 </>
               }
             />
 
             <p>
-              While matching Tiberius in prediction accuracy, ANNEVO ran nearly
-              10× faster on the same NVIDIA RTX 5090 GPU test hardware,
-              averaging <strong>133 s</strong> per genome versus 1,270 s for
-              Tiberius and 896 s for Helixer (Figure 3), placing ANNEVO in the
-              high-accuracy, low-runtime Pareto-optimal regime. Pooling all
+              While matching Tiberius in prediction accuracy, ANNEVO ran
+              substantially faster on the same NVIDIA RTX 5090 GPU test
+              hardware, averaging <strong>133 s</strong> per genome versus 1,270
+              s for Tiberius and 896 s for Helixer (Figure 3). Pooling all
               128,503 reference proteins across the 13 species into
               length-stratified bins further revealed that overall recall is
               pulled down primarily by short proteins (
@@ -790,8 +792,10 @@ export const sections: ArticleSection[] = [
               caption={
                 <>
                   {" "}
-                  Per-genome runtime versus L3 near-exact and L4 exact protein
-                  F1 across 13 reference fungi
+                  Per-genome runtime versus L3 near-exact (labeled{" "}
+                  <MathInline tex={String.raw`\ge 95\%`} /> identity in the
+                  figure, defined by full-length normalized edit similarity) and
+                  L4 exact protein F1 across 13 reference fungi
                 </>
               }
             />
@@ -871,13 +875,13 @@ export const sections: ArticleSection[] = [
               }
             />
 
-            <ArticleFramework title="Multi-Copy Homolog Duplication in A08 & Our Two-Stage Strategy (“Retain All in Reconstruction, Group in Screening”)">
+            <ArticleFramework title="Handling Multi-Copy Homologs in A08 Reconstruction and Screening">
               <p>
-                Published studies report that high-PMA-producing{" "}
-                <em>A. melanogenum</em> strains underwent a whole-genome
-                duplication event <Cite k="qi2022highmwpolymalate" />. In our
-                OrthoDB evaluation, over 91% of core benchmark markers in both
-                the A08 genome assembly and the predicted proteome exhibited{" "}
+                Whole-genome duplication has been reported in the
+                high-PMA-producing <em>A. melanogenum</em> strain OUC{" "}
+                <Cite k="qi2022highmwpolymalate" />. In our OrthoDB evaluation,
+                over 91% of core benchmark markers in both the A08 genome
+                assembly and the predicted proteome exhibited{" "}
                 <MathInline tex={String.raw`\ge 2`} /> complete homologous hits.
                 To handle widespread multi-copy paralogs rigorously, we adopted
                 distinct strategies during network reconstruction versus target
@@ -1328,16 +1332,15 @@ export const sections: ArticleSection[] = [
               </li>
               <li>
                 <strong>
-                  Cross-Compartment Calibration &amp; Pathway Restoration
+                  Subcellular Localization Calibration &amp; Pathway Restoration
                 </strong>
-                : Calibrating 15 high-confidence central-carbon and
-                dicarboxylate pathway reactions into their predicted target
-                compartments (including 4 reactions reassigned directly to the
-                cytosol alongside associated transport and mitochondrial steps)
-                restored cytosolic <code>cyMDH</code>. Under 90% enforced PMA
-                production (Figure 7; method in{" "}
-                <a href="#gem-sec-11">Section 2.2</a>), the uncalibrated draft
-                forced oxaloacetate formed by cytosolic <code>PYC</code> (
+                : Adding 15 DeepLoc-supported target-compartment reaction copies
+                across five compartments, including four cytosolic additions,
+                while retaining original gene-reaction associations restored
+                cytosolic <code>cyMDH</code>. Under 90% enforced PMA production
+                (Figure 7; method in <a href="#gem-sec-11">Section 2.2</a>), the
+                uncalibrated draft forced oxaloacetate formed by cytosolic{" "}
+                <code>PYC</code> (
                 <MathInline
                   tex={String.raw`1.33\text{ mmol}\cdot\text{gDW}^{-1}\cdot\text{h}^{-1}`}
                 />
@@ -1576,15 +1579,18 @@ export const sections: ArticleSection[] = [
                 of <em>A. melanogenum</em> PMA synthetase{" "}
                 <Cite k="wang2020pmla" />, we introduced the mass- and
                 charge-balanced cytosolic polymerization step alongside an
-                intracellular demand sink (<code>EX_pmla_c</code>):
+                intracellular bookkeeping demand sink (
+                <code>DM_pmla_residue_c</code>, representing chain-elongation
+                accounting rather than physical secretion):
                 <MathBlock
-                  tex={String.raw`\text{L-Malate}_{[\text{c}]} + \text{ATP}_{[\text{c}]} \longrightarrow \text{PMLA-monomer}_{[\text{c}]} + \text{AMP}_{[\text{c}]} + \text{PPi}_{[\text{c}]}`}
+                  tex={String.raw`\text{L-Malate}_{[\text{c}]} + \text{ATP}_{[\text{c}]} \longrightarrow \text{PMLA repeat unit}_{[\text{c}]} + \text{AMP}_{[\text{c}]} + \text{PPi}_{[\text{c}]}`}
                 />
               </li>
             </ul>
             <p>
               Combining the 3,500-reaction initial draft with the 15
-              compartment-calibrated reactions (3,515), 11 <code>tblastn</code>
+              DeepLoc-supported target-compartment reaction copies (3,515), 11{" "}
+              <code>tblastn</code>
               -recovered and 21 gap-filled reactions (3,547), and the 2 PMA
               polymerization and demand reactions yields the finalized A08 GEM
               comprising{" "}
@@ -1607,8 +1613,8 @@ export const sections: ArticleSection[] = [
           <>
             <p>
               Before proceeding to target prioritization, we evaluated model
-              quality along two complementary axes—compliance with community
-              SBML standards via <strong>MEMOTE (v0.17.0)</strong>{" "}
+              quality along two complementary axes, evaluating compliance with
+              community SBML standards via <strong>MEMOTE (v0.17.0)</strong>{" "}
               <Cite k="Lieven2020MEMOTE" /> and single-gene knockout phenotype
               prediction on the model fission yeast{" "}
               <strong>
@@ -1620,7 +1626,7 @@ export const sections: ArticleSection[] = [
               <li>
                 <strong>MEMOTE Standardized Quality Assessment</strong>: As
                 shown in Figure 8, the finalized A08 GEM achieved a weighted
-                MEMOTE total score of <strong>59.7%</strong>, matching the{" "}
+                MEMOTE total score of <strong>59.7%</strong>, comparable to the{" "}
                 <strong>61.5%</strong> score of the reference <em>S. pombe</em>{" "}
                 GEM reconstructed with the same pipeline. Across 3,274 internal
                 reactions, A08 reached <strong>98.3% charge balance</strong> and{" "}
@@ -1636,9 +1642,9 @@ export const sections: ArticleSection[] = [
                 <strong>87.6% viable specificity</strong> and{" "}
                 <strong>77.1% overall accuracy</strong> (
                 <MathInline tex={String.raw`\text{MCC} = +0.359`} />
-                ), confirming that the reconstruction workflow reliably
-                separates viable from lethal gene deletions prior to A08 target
-                screening.
+                ), showing that the reconstruction workflow distinguished viable
+                from lethal deletions in the <em>S. pombe</em> benchmark prior
+                to A08 target screening.
               </li>
             </ul>
             <Figure
@@ -1684,28 +1690,26 @@ export const sections: ArticleSection[] = [
         content: (
           <>
             <p>
-              Because over 90% of core genes in A08 have multi-copy paralogs
-              linked by logical <code>OR</code> rules in GPR associations,
-              single-gene knockouts are masked by paralogous isozyme
-              compensation <Cite k="qi2022highmwpolymalate" />; meanwhile,
-              wet-lab strain engineering must exclude growth-essential genes
-              whose deletion is lethal. Prior to target ranking, we executed a
-              five-step candidate filtering funnel (Figure 10):
+              In our A08 model, paralogs linked by logical <code>OR</code> rules
+              in GPR associations can compensate for single-gene knockouts;
+              meanwhile, wet-lab strain engineering must exclude
+              growth-essential genes whose deletion is lethal. Prior to target
+              ranking, we executed a five-step candidate filtering funnel
+              (Figure 10):
             </p>
             <ul>
               <li>
-                <strong>Sequence-Homolog Enzyme Group Clustering</strong>:
-                All-vs-all <code>DIAMOND blastp</code>{" "}
-                <Cite k="buchfink2021diamond" /> alignment across the 20,089 A08
-                proteins (<MathInline tex={String.raw`E \le 10^{-10}`} />,
-                sequence identity <MathInline tex={String.raw`\ge 70\%`} />{" "}
-                adopted as a conservative heuristic above the{" "}
+                <strong>Sequence-Homolog Group Clustering</strong>: All-vs-all{" "}
+                <code>DIAMOND blastp</code> <Cite k="buchfink2021diamond" />{" "}
+                alignment across the 20,089 A08 proteins (
+                <MathInline tex={String.raw`E \le 10^{-10}`} />, sequence
+                identity <MathInline tex={String.raw`\ge 70\%`} /> adopted as a
+                conservative heuristic above the{" "}
                 <MathInline tex={String.raw`>60\%`} /> global-identity reference
                 for <MathInline tex={String.raw`\ge 90\%`} /> four-digit EC
                 conservation <Cite k="Tian2003Enzyme" />, and bidirectional
                 coverage <MathInline tex={String.raw`\ge 80\%`} /> to favor
-                full-length alignment coverage <Cite k="buchfink2021diamond" />)
-                grouped the proteome into{" "}
+                full-length alignment coverage) grouped the proteome into{" "}
                 <strong>11,453 homologous clusters</strong>, of which{" "}
                 <strong>1,333 clusters</strong> mapped into the finalized GEM.
               </li>
@@ -1729,7 +1733,7 @@ export const sections: ArticleSection[] = [
                 essential clusters and 214 non-substrate/product transport
                 clusters locked{" "}
                 <strong>
-                  1,102 non-essential in-scope candidate enzyme groups
+                  1,102 non-essential in-scope candidate homologous groups
                 </strong>{" "}
                 (1,046 catalytic enzyme groups and 56 substrate/product
                 transport groups).
@@ -1744,7 +1748,7 @@ export const sections: ArticleSection[] = [
                 <>
                   {" "}
                   Five-stage filtering funnel from 20,089 predicted A08 proteins
-                  to 1,102 candidate homologous enzyme groups
+                  to 1,102 candidate homologous groups
                 </>
               }
             />
@@ -1757,9 +1761,9 @@ export const sections: ArticleSection[] = [
         content: (
           <>
             <p>
-              To isolate non-compensable bottlenecks whose flux scales strongly
-              with enforced PMA production and whose joint family deletion
-              severely reduces maximum PMA capacity, using COBRApy{" "}
+              We evaluated how reaction fluxes changed under enforced PMA
+              production and how much maximum PMA flux fell when all genes in a
+              homologous group were deleted. Using COBRApy{" "}
               <Cite k="ebrahim2013cobrapy" /> and the HiGHS linear programming
               solver <Cite k="huangfu2018highs" />, we combined FBA{" "}
               <Cite k="orth2010fba" />, pFBA (
@@ -1859,9 +1863,11 @@ export const sections: ArticleSection[] = [
                         ), maximizing biomass and solving pFBA at each step.
                       </td>
                       <td>
-                        Quantifies the endpoint overexpression sensitivity slope{" "}
-                        <MathInline tex={String.raw`\beta_f`} /> for strictly
-                        monotonically increasing candidate enzyme groups.
+                        Takes the maximum score{" "}
+                        <MathInline tex={String.raw`\beta_f`} /> among member
+                        genes with at least one reaction passing the 10-step
+                        strict directional monotonicity filter. Reports{" "}
+                        <code>NA</code> when no member gene qualifies.
                       </td>
                     </tr>
                     <tr>
@@ -1893,8 +1899,21 @@ export const sections: ArticleSection[] = [
             </figure>
 
             <MathBlock
-              tex={String.raw`\beta_r = \frac{\left\lvert v_r^{(10)} \right\rvert - \left\lvert v_r^{(1)} \right\rvert}{v_{\text{PMA}}^{(10)} - v_{\text{PMA}}^{(1)}}, \qquad \beta_g = \frac{1}{\lvert \mathcal{R}_g \rvert} \sum_{r \in \mathcal{R}_g} \beta_r, \qquad \beta_f = \max_{g \in \mathcal{G}_f} \beta_g, \qquad \Delta Y_f = \frac{v_{\text{PMA}}^{\text{KO}(f)} - v_{\text{PMA}}^{\max}}{v_{\text{PMA}}^{\max}} \times 100\%`}
+              tex={String.raw`\beta_r = \frac{\left\lvert v_r^{(10)} \right\rvert - \left\lvert v_r^{(1)} \right\rvert}{v_{\text{PMA}}^{(10)} - v_{\text{PMA}}^{(1)}}, \qquad \beta_g = \frac{1}{\lvert \mathcal{R}_g^{\text{cand}} \rvert} \sum_{r \in \mathcal{R}_g^{\text{cand}}} \beta_r, \qquad \beta_f = \max_{g \in \mathcal{G}_f,\, \mathcal{R}_g^{\text{cand}} \neq \varnothing} \beta_g, \qquad \Delta Y_f = \frac{v_{\text{PMA}}^{\text{KO}(f)} - v_{\text{PMA}}^{\max}}{v_{\text{PMA}}^{\max}} \times 100\%`}
             />
+            <p>
+              Here, <MathInline tex={String.raw`\mathcal{R}_g^{\text{cand}}`} />{" "}
+              denotes the subset of reactions associated with gene{" "}
+              <MathInline tex="g" /> that pass the 10-step strict directional
+              monotonicity filter; genes with an empty{" "}
+              <MathInline tex={String.raw`\mathcal{R}_g^{\text{cand}}`} /> are
+              assigned <code>NA</code>. The group score{" "}
+              <MathInline tex={String.raw`\beta_f`} /> is the maximum of its
+              non-<code>NA</code> member gene scores{" "}
+              <MathInline tex={String.raw`\beta_g`} />; if no member gene has a
+              score, <MathInline tex={String.raw`\beta_f`} /> is <code>NA</code>
+              .
+            </p>
           </>
         ),
       },
@@ -1904,7 +1923,7 @@ export const sections: ArticleSection[] = [
         content: (
           <>
             <p>
-              Across all 1,102 candidate homologous enzyme groups,{" "}
+              Across all 1,102 candidate homologous groups,{" "}
               <strong>11 groups</strong> passed the strict 10-step monotonic
               FSEOF overexpression filter (the remaining 1,091 groups recorded
               as <code>NA</code>), and <strong>15 groups</strong> reduced
@@ -2222,56 +2241,42 @@ export const sections: ArticleSection[] = [
             </figure>
 
             <p>
-              As shown in Table 5 and Figure 11, cytosolic pyruvate carboxylase{" "}
-              <strong>
-                <code>PYC</code>
-              </strong>{" "}
-              (<code>FAM04209</code>, pairing paralogs <code>ANV006176</code>{" "}
-              and <code>ANV019425</code>) is the{" "}
-              <strong>
-                only candidate group among all 1,102 non-essential in-scope
-                groups that occupies the upper-right dual-optimal quadrant
-              </strong>
-              —ranking{" "}
-              <strong>
-                Rank 4 in overexpression sensitivity (
-                <MathInline tex={String.raw`\beta_f = 0.687`} />)
-              </strong>{" "}
-              and{" "}
-              <strong>
-                Rank 1 in candidate joint-knockout PMA reduction (
-                <MathInline tex={String.raw`-58.6\%`} />, dropping max specific
-                PMA flux from <MathInline tex={String.raw`1.500`} /> to{" "}
-                <MathInline
-                  tex={String.raw`0.621\text{ mmol}\cdot\text{gDW}^{-1}\cdot\text{h}^{-1}`}
-                />
-                )
-              </strong>
-              . By contrast, although <code>cyMDH</code> (<code>FAM06110</code>)
-              ranks 1st in FSEOF slope (
-              <MathInline tex={String.raw`\beta_f = 1.013`} />
-              ), its joint deletion reduces max PMA flux by only{" "}
-              <MathInline tex={String.raw`4.7\%`} /> because cross-compartment
-              malate routes buffer the terminal reduction step. Controlling the
-              C3-to-C4 anaplerotic entry that fixes{" "}
-              <MathInline tex={String.raw`\text{HCO}_3^-`} /> onto pyruvate to
-              form cytosolic oxaloacetate, <code>PYC</code> is thus identified
-              in our A08 GEM screen as the primary target for PMA
-              overproduction, consistent with prior <em>Aureobasidium</em>{" "}
+              Of the 1,102 candidate homologous groups screened, eight responded
+              to both criteria. Only cytosolic pyruvate carboxylase{" "}
+              <code>PYC</code>, family <code>FAM04209</code> comprising paralogs{" "}
+              <code>ANV006176</code> and <code>ANV019425</code>, fell within the
+              upper-right priority zone shown in Figure 11. As summarized in
+              Table 5, <code>PYC</code> ranked fourth by FSEOF slope at{" "}
+              <MathInline tex={String.raw`\beta_f = 0.687`} />, and joint
+              knockout of its two paralogs produced the largest drop in maximum
+              specific PMA flux, a 58.6% reduction from{" "}
+              <MathInline tex="1.500" /> to{" "}
+              <MathInline
+                tex={String.raw`0.621\text{ mmol}\cdot\text{gDW}^{-1}\cdot\text{h}^{-1}`}
+              />
+              . By contrast, although cytosolic malate dehydrogenase{" "}
+              <code>cyMDH</code>, family <code>FAM06110</code>, ranked first by
+              FSEOF slope, deleting the group reduced maximum PMA flux by only
+              4.7%. <code>PYC</code> catalyzes the carboxylation of pyruvate to
+              form cytosolic oxaloacetate, and its prioritization in our A08 GEM
+              screen is consistent with prior <em>Aureobasidium</em>{" "}
               pathway-flux modeling <Cite k="feng2018pycmodel" />.
             </p>
             <Figure
               src="https://static.igem.wiki/teams/6147/wiki/model/04-candidate-family-funnel-and-pyc-dual-rankings.svg"
-              alt="Figure 11: Two-dimensional target prioritization across 1,102 candidate groups"
+              alt="Figure 11: Target prioritization across 1,102 candidate homologous groups"
               ratio="701.323437 / 438.908516"
               captionPrefix="Figure 11:"
               caption={
                 <>
                   {" "}
-                  Two-dimensional target prioritization across 1,102 candidate
-                  homologous enzyme groups (FSEOF slope{" "}
-                  <MathInline tex={String.raw`\beta_f`} /> vs. joint-knockout
-                  PMA loss <MathInline tex={String.raw`-\Delta Y_f`} />)
+                  Target prioritization across 1,102 candidate homologous
+                  groups. The horizontal axis shows the FSEOF slope{" "}
+                  <MathInline tex={String.raw`\beta_f`} />, with unscored groups
+                  plotted at zero. The vertical axis shows the percentage
+                  reduction in maximum PMA flux after joint knockout,{" "}
+                  <MathInline tex={String.raw`-\Delta Y_f`} />. <code>PYC</code>{" "}
+                  is the only group in the shaded upper-right priority zone.
                 </>
               }
             />
@@ -2295,22 +2300,25 @@ export const sections: ArticleSection[] = [
               industrial fungus <em>Aureobasidium melanogenum</em> strain A08,
               we benchmarked three deep-learning <em>ab initio</em> eukaryotic
               gene predictors across 13 reference fungi, selected ANNEVO{" "}
-              <Cite k="annevo2026" /> (~10× faster than Tiberius) to predict
-              20,089 A08 proteins (99.82% Dothideomycetes OrthoDB completeness),
-              reconstructed a 14-compartment genome-scale metabolic model
-              containing 3,549 reactions, 2,951 metabolites, and 2,481
-              GPR-referenced gene entries via AlphaGEM{" "}
-              <Cite k="han2026alphagem" /> and Yeast9{" "}
-              <Cite k="zhang2024yeast9" />, calibrated 15 cross-compartment
-              reactions via DeepLoc 2.1 <Cite k="odum2024deeploc21" /> and
-              TargetP 2.0 <Cite k="almagro2019targetp2" /> to restore the
-              cytosolic reductive oxaloacetate pathway, verified model quality
-              via MEMOTE (59.7%) <Cite k="Lieven2020MEMOTE" /> and{" "}
-              <em>S. pombe</em> knockout benchmarking (77.1% accuracy, 87.6%
-              viable specificity) <Cite k="Kim2010Spombe" />, and isolated
-              cytosolic <code>PYC</code> (<code>FAM04209</code>) as the sole
-              dual-optimal target across 1,102 candidate homologous enzyme
-              groups.
+              <Cite k="annevo2026" /> to predict 20,089 A08 proteins (99.82%
+              Dothideomycetes OrthoDB completeness), reconstructed a
+              14-compartment genome-scale metabolic model containing 3,549
+              reactions, 2,951 metabolites, and 2,481 GPR-referenced gene
+              entries via AlphaGEM <Cite k="han2026alphagem" /> and Yeast9{" "}
+              <Cite k="zhang2024yeast9" />, predicted subcellular localization
+              with DeepLoc 2.1 <Cite k="odum2024deeploc21" /> and cross-checked
+              N-terminal targeting peptides with TargetP 2.0{" "}
+              <Cite k="almagro2019targetp2" /> to add 15 DeepLoc-supported
+              target-compartment reaction copies while retaining original
+              gene-reaction associations and restoring the cytosolic reductive
+              oxaloacetate pathway, and screened 1,102 candidate homologous
+              groups using FSEOF and simulated joint knockouts. The finalized
+              A08 GEM scored 59.7% on MEMOTE <Cite k="Lieven2020MEMOTE" />.
+              Separately, the reconstruction workflow achieved 77.1% accuracy
+              and 87.6% specificity for viable deletions on the{" "}
+              <em>S. pombe</em> benchmark <Cite k="Kim2010Spombe" />. The
+              homologous group encoding cytosolic <code>PYC</code> was the only
+              group in the priority zone.
             </p>
           </>
         ),
@@ -2330,7 +2338,7 @@ export const sections: ArticleSection[] = [
                 <MathInline tex={String.raw`k_{\text{cat}}`} />) or
                 intracellular protein allocation bounds; integrating
                 quantitative proteomics into an enzyme-constrained model (ecGEM)
-                will enable direct quantitative prediction of
+                could support direct quantitative prediction of
                 post-overexpression yield gains.
               </li>
               <li>
@@ -2343,17 +2351,6 @@ export const sections: ArticleSection[] = [
                 curated species-specific TF–target gene regulatory map for{" "}
                 <em>A. melanogenum</em>, which represents an important future
                 multi-omics direction.
-              </li>
-              <li>
-                <strong>Chronological Alignment with Wet-Lab Cycles</strong>:
-                Following the modeling group's July 2026 participation in
-                initial <code>PYC</code> target screening and the wet-lab team's
-                August 2026 initiation of <code>PYC</code> overexpression vector
-                construction, our September–October 2026 strain-specific A08 GEM
-                reconstruction and dual-metric screening across 1,102 homologous
-                groups provide rigorous genome-scale mechanistic verification
-                and a reusable priority leaderboard for combinatorial metabolic
-                engineering.
               </li>
             </ol>
           </>

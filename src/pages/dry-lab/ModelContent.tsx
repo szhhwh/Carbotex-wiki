@@ -100,15 +100,10 @@ export const sections: ArticleSection[] = [
           genome-scale metabolic network and calibrated enzyme subcellular
           localization to restore the native cytosolic malate pathway (raising
           theoretical PMA flux from 1.430 to 1.500 mmol·gDW<sup>−1</sup>·h
-          <sup>−1</sup>). Dual-metric screening combining FSEOF overexpression
-          sensitivity with homologous isozyme-group knockouts across 1,102
-          candidate enzyme groups isolated cytosolic{" "}
-          <strong>pyruvate carboxylase (PYC)</strong> as the sole
-          non-compensable bottleneck (overexpression Rank 4, slope{" "}
-          <MathInline tex="0.687" />; knockout Rank 1,{" "}
-          <MathInline tex={String.raw`-58.6\%`} /> flux loss), providing
-          genome-scale mechanistic support for our PYC overexpression
-          engineering.
+          <sup>−1</sup>). Combining FSEOF with simulated group knockouts across
+          1,102 candidate homologous groups identified cytosolic{" "}
+          <strong>pyruvate carboxylase (PYC)</strong> as the leading candidate
+          and supported testing PYC overexpression in strain A08.
         </p>
         <div className={styles.sectionAction}>
           <Link to="/model/gem" className={styles.actionBtn}>

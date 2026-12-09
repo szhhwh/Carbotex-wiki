@@ -318,8 +318,10 @@ export const sections: ArticleSection[] = [
               assembly but no established genome-scale metabolic model for the
               project. We reconstructed an{" "}
               <strong>A08 genome-scale metabolic model</strong> and used
-              simulated overexpression and knockout analyses to screen{" "}
-              <strong>more than one thousand candidate enzyme groups</strong>{" "}
+              flux-response and joint-knockout analyses to screen{" "}
+              <strong>
+                more than one thousand candidate homologous groups
+              </strong>{" "}
               for their predicted relationship to PMA production.
             </p>
             <p>

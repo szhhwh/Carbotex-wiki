@@ -484,8 +484,9 @@ const julyEntries: NotebookEntry[] = [
           pyruvate to oxaloacetate, which can be reduced to malate. A published
           metabolome and genome-scale model study in{" "}
           <em>Aureobasidium pullulans</em> supported investigating <em>pyc</em>{" "}
-          for PMA production <Cite k="feng2018pycmodel" />. This literature and
-          the Model team's prioritization informed the donor comparison.
+          for PMA production <Cite k="feng2018pycmodel" />. The published study
+          and early pathway analysis informed the donor comparison. The later
+          A08 genome-scale model retrospectively supported testing PYC.
         </p>
       </>
     ),
