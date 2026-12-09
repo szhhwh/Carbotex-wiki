@@ -213,7 +213,8 @@ export function PageTwo() {
   const ringRect = ART["p2/ring"];
   const origin = `${((RING_CENTRE[0] - ringRect[0]) / ringRect[2]) * 100}% ${((RING_CENTRE[1] - ringRect[1]) / ringRect[3]) * 100}%`;
   const tagRect = ART["p2/scroll-tag"];
-  const dt = ART["p2/data-tag"];
+  const dataTagRect = ART["p2/data-tag"];
+  const tagColor = seg.raw ? "#F77D2B" : "#0A473B";
 
   return (
     <div ref={root} className={c.scene} data-idle-paused="">
@@ -292,29 +293,32 @@ export function PageTwo() {
       <CanvasText block={P2_NOTE} />
       <Layer
         ref={data}
-        box={dt}
+        box={dataTagRect}
         className={`${c.visible} ${s.data}`}
         label={`${seg.value} ${seg.label}`}
       >
-        <image
-          href={artUrl("p2/data-tag")}
-          x={dt[0]}
-          y={dt[1]}
-          width={dt[2]}
-          height={dt[3]}
-        />
-        {seg.raw && (
+        <g transform={`translate(${dataTagRect[0]} ${dataTagRect[1]})`}>
           <rect
-            x={dt[0] + 2.93}
-            y={dt[1] + 54.02}
+            x={2.93}
+            y={2.88}
+            width={140.8}
+            height={80.5}
+            rx={12}
+            fill={tagColor}
+            stroke={tagColor}
+            strokeWidth={5.77}
+          />
+          <rect
+            x={2.93}
+            y={54.02}
             width={264.86}
             height={89.83}
             rx={18.25}
             fill="#fff"
-            stroke="#F77D2B"
+            stroke={seg.raw ? "#FFC647" : "#02B186"}
             strokeWidth={5.86}
           />
-        )}
+        </g>
         <g data-label className={c.display}>
           <text
             x={624.2}
@@ -329,7 +333,7 @@ export function PageTwo() {
             x={686.3}
             y={2144.5}
             fontSize={36}
-            fill={seg.raw ? "#F77D2B" : "#0A473B"}
+            fill={tagColor}
             textAnchor="middle"
           >
             {seg.label}
